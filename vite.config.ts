@@ -1,6 +1,6 @@
 import {defineConfig} from "vite";
-import {resolve} from "path";
-import {fileURLToPath} from "url";
+import {resolve} from "node:path";
+import {fileURLToPath} from "node:url";
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
@@ -9,8 +9,9 @@ export default defineConfig({
     build: {
         rollupOptions: {
             input: {
-                main:   resolve(__dirname, 'index.html'),
-                editor: resolve(__dirname, 'editor.html'),
+                main:    resolve(__dirname, "index.html"),
+                editor:  resolve(__dirname, "editor.html"),
+                sticker: resolve(__dirname, "sticker.html"),
             }
         }
     },
@@ -22,6 +23,8 @@ export default defineConfig({
             '/server-info':  'http://localhost:3001',
             '/print-qr':     'http://localhost:3001',
             '/printers':     'http://localhost:3001',
+            '/status':       'http://localhost:3001',
+            '/jobs':         'http://localhost:3001',
         }
     }
 })
