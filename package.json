@@ -9,6 +9,7 @@
     "dev:all": "PORT=3001 node server.ts & vite --port 3000",
     "build": "tsc && vite build",
     "build-github-page": "tsc && vite build --mode demo",
+    "build:site": "node scripts/build-site.mjs",
     "preview": "vite preview",
     "server": "node server.ts"
   },

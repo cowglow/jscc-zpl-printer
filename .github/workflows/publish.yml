@@ -27,17 +27,13 @@ jobs:
         with:
           node-version: "lts/*"
 
-      - name: Install dependencies 📦
+      - name: Build the project homepage
         run: |
-          npm install
-
-      - name: Build
-        run: |
-          npm run build-github-page
+          npm run build:site
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
       - name: Deploy 🚀
         id: deployment

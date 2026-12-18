@@ -4,12 +4,8 @@ import {fileURLToPath} from "node:url";
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
-// The venue server serves the app at /jscc-zpl-image/ (see server.ts).
-// GitHub Pages serves the demo at /<repo name>/.
-const PAGES_BASE = "/jscc-zpl-printer/";
-
-export default defineConfig(({mode}) => ({
-    base: mode === "demo" ? PAGES_BASE : "/jscc-zpl-image",
+export default defineConfig({
+    base: "/jscc-zpl-image",
     build: {
         rollupOptions: {
             input: {
@@ -31,4 +27,4 @@ export default defineConfig(({mode}) => ({
             '/jobs':         'http://localhost:3001',
         }
     }
-}));
+})

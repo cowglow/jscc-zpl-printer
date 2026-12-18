@@ -29,3 +29,4 @@ printers.json
 
 # Local MCP server config (editor-specific)
 .mcp.json
+_site
