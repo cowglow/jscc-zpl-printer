@@ -26,3 +26,6 @@ participants/*
 .env
 
 printers.json
+
+# Local MCP server config (editor-specific)
+.mcp.json
