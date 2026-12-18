@@ -81,7 +81,14 @@ After installing, restart your Mac (or restart CUPS: `sudo launchctl stop org.cu
 
 ### 0. Prerequisites
 
-- **Node.js 22.6+** — required for native TypeScript support (`node server.ts` runs without a build step)
+- **Node.js 26 LTS** (26.15 or newer). The version is pinned in `.nvmrc`; CI uses the same file. `node server.ts` runs TypeScript directly, with no build step.
+
+  Easiest with [fnm](https://github.com/Schniz/fnm), which reads `.nvmrc` and works on macOS and Windows:
+  ```
+  brew install fnm            # macOS   (Windows: winget install Schniz.fnm)
+  fnm install                 # in the repo folder: installs the version from .nvmrc
+  ```
+  Add `eval "$(fnm env --use-on-cd --shell zsh)"` to `~/.zshrc` so it switches automatically. On Windows, see fnm's README for the PowerShell line.
 
 ### 1. Clone and install
 
