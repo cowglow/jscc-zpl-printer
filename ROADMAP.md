@@ -95,6 +95,8 @@ Other apps, such as a camera or photo-booth app, print through a small versioned
 
 ## Milestones
 
+How each milestone is built and tested, and what "done" means, is in the [engineering and test plan](docs/engineering-plan.md).
+
 1. **Consolidate.** ✅ The multi-printer work (PR #8) is merged into the editor branch. Still to do: rewrite `ARCHITECTURE.md`, fix the CHANGELOG (the work in v2026.2–4 never shipped to `main`), drop the `name-font-increase` and `printer-selection` branches, and merge this branch into `main`.
 2. **One label model.** Text, image, QR and data-field elements, with `zplFromState` replacing `createJSCCLabel`. A golden-file test checks that the default badge produces the same ZPL as today.
 3. **Printer interface.** 🚧 Code done: `PrinterPort` with `tcp9100` and `cups` (`server/printers/`), `printers.json` config, and the queue matching jobs by roll size, with tests. Still to do: test with the two PC43t printers at home over the network, then over a USB hub.
