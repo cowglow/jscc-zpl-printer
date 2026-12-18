@@ -57,9 +57,23 @@ section { padding: 4rem 0; }
 .eyebrow { font-size: 0.8125rem; font-weight: bold; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary-dark); margin-bottom: 0.75rem; }
 .lede { font-size: 1.1875rem; margin: 1.25rem 0 1.75rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.hero-photo { margin: 0; justify-self: center; max-width: 17rem; }
-.hero-photo img { display: block; width: 100%; height: auto; max-height: 30rem; object-fit: cover; }
-.hero-photo figcaption { margin-top: 0.5rem; font-size: 0.8125rem; color: var(--color-muted); }
+.hero-label { margin: 0; padding: 0.6rem; justify-self: center; width: 100%; max-width: 23.2rem; }
+.label-paper {
+    aspect-ratio: 4 / 3;
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid var(--color-silver);
+    box-shadow: 0 0 0 0.6rem var(--color-mist);
+    padding: 1.5rem 1.5rem 1.25rem;
+    display: flex; flex-direction: column;
+    font-family: var(--font-sans);
+}
+.label-event { font-size: 0.75rem; font-weight: bold; letter-spacing: 0.08em; }
+.label-name { font-size: 2.1rem; font-weight: bold; line-height: 1.1; margin-top: auto; }
+.label-company { font-size: 1.125rem; margin-top: 0.25rem; }
+.label-tags { font-size: 0.9375rem; margin-top: 0.25rem; }
+.label-tag { font-size: 0.875rem; font-weight: bold; margin-top: auto; align-self: flex-end; }
+.hero-label figcaption { margin-top: 1.25rem; font-size: 0.8125rem; color: var(--color-muted); }
 
 /* Feature cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
@@ -118,7 +132,7 @@ section { padding: 4rem 0; }
 @media (max-width: 52rem) {
     section { padding: 3rem 0; }
     .hero-grid, .two, .docs { grid-template-columns: minmax(0, 1fr); }
-    .hero-photo { max-width: 12rem; justify-self: start; }
+    .hero-label { max-width: 20rem; justify-self: start; }
     .diagram { flex-direction: column; align-items: stretch; }
     .link { min-height: 2.5rem; display: flex; align-items: center; justify-content: center; }
     .link::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--color-slate); }

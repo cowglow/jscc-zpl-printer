@@ -8,7 +8,6 @@ const files = [
     ['site/index.html', 'index.html'],
     ['site/site.css', 'site.css'],
     ['src/client/theme.css', 'theme.css'],
-    ['docs/design/pc43t-reference.jpg', 'images/pc43t.jpg'],
     ['docs/handbook/1-setup-at-a-glance.png', 'images/handbook-1.png'],
     ['docs/design/design-guide-1.png', 'images/design-guide-1.png'],
     ['docs/handbook/printer-setup-handbook.pdf', 'downloads/printer-setup-handbook.pdf'],
