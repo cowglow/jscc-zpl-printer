@@ -61,7 +61,7 @@ if (IS_DEMO) {
         .then(({printers}: {printers: string[]}) => {
             const saved = localStorage.getItem(PRINTER_STORAGE_KEY);
             if (adminPrinterSelect) {
-                const placeholder = '<option value="">Select a printer…</option>';
+                const placeholder = '<option value="">Any available printer</option>';
                 adminPrinterSelect.innerHTML = placeholder + printers.map(p => `<option value="${p}">${p}</option>`).join('');
             }
             if (printers.length) {
@@ -152,11 +152,8 @@ if (testPrinterButton) {
     testPrinterButton.addEventListener('click', async (event) => {
         event.preventDefault();
         if (IS_DEMO) { alert(DEMO_MSG); return; }
-        const printerName = String(import.meta.env.VITE_PRINTER_NAME || '');
-        if (!printerName) {
-            alert('VITE_PRINTER_NAME is not set in .env');
-            return;
-        }
+        // The selected printer, or every printer when "Any available printer" is chosen.
+        const printerName = localStorage.getItem(PRINTER_STORAGE_KEY) || '';
         showLoading();
         try {
             const response = await fetch('/test-printer', {

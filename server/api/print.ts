@@ -11,6 +11,6 @@ export async function print(request: FastifyRequest<PrintRequest>, reply: Fastif
         reply.status(400).send({error: 'ZPL string is required'});
         return;
     }
-    const printJob = enqueueJob(zpl, printerName || undefined);
+    const printJob = enqueueJob(zpl, {printerName});
     reply.status(202).send({jobId: printJob.id});
 }

@@ -14,7 +14,7 @@ export async function printQR(request: FastifyRequest<PrintQRRequest>, reply: Fa
     const {url, labelWidth, labelHeight} = request.body;
     try {
         const zpl = await generateQRLabelZPL(url, labelWidth, labelHeight);
-        const printJob = enqueueJob(zpl);
+        const printJob = enqueueJob(zpl, {media: {widthDots: labelWidth, heightDots: labelHeight}});
         reply.status(202).send({jobId: printJob.id});
     } catch (error) {
         reply.status(500).send({error: 'Failed to generate QR label', details: String(error)});

@@ -97,7 +97,7 @@ Other apps, such as a camera or photo-booth app, print through a small versioned
 
 1. **Consolidate.** ✅ The multi-printer work (PR #8) is merged into the editor branch. Still to do: rewrite `ARCHITECTURE.md`, fix the CHANGELOG (the work in v2026.2–4 never shipped to `main`), drop the `name-font-increase` and `printer-selection` branches, and merge this branch into `main`.
 2. **One label model.** Text, image, QR and data-field elements, with `zplFromState` replacing `createJSCCLabel`. A golden-file test checks that the default badge produces the same ZPL as today.
-3. **Printer interface.** `PrinterPort` with `tcp9100` and `cups`, printers set in config, the queue matching jobs by roll size. Test with the two printers at home over the network, then over a USB hub.
+3. **Printer interface.** 🚧 Code done: `PrinterPort` with `tcp9100` and `cups` (`server/printers/`), `printers.json` config, and the queue matching jobs by roll size, with tests. Still to do: test with the two PC43t printers at home over the network, then over a USB hub.
 4. **Feature flags.** A flag store on the server, the admin Features screen, presets, and guests' home screen showing only what's turned on.
 5. **Editor as the main tool.** The badge and sticker pages become templates in the editor, with saved templates and size presets taken from the printer.
 6. **Windows.** The `windows-spooler` adapter, npm scripts that work on both systems (`cross-env`, `concurrently`), and setup docs (Node install, firewall rule, printer IPs).

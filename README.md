@@ -89,7 +89,21 @@ VITE_PRINTER_NAME=Intermec_PC43t_300_FP   # optional — overrides the UI printe
 
 `VITE_PRINTER_NAME` is optional. When omitted, the UI shows a dropdown of all printers detected on the machine. Label dimensions are auto-detected via IPP and only need to be overridden if auto-detection doesn't work.
 
-### 3. Build and run
+### 3. Configure printers
+
+The server prints to every printer it knows about and spreads jobs between them. It finds printers in this order:
+
+1. **`printers.json`** (git-ignored). Copy `printers.example.json` and edit it. Each printer has an `id`, a `label`, and a `type`:
+   - `"tcp9100"` (recommended): a network printer cabled to the router, given by its fixed IP in `host`. This works the same on macOS and Windows.
+   - `"cups"`: a USB printer through a CUPS queue on macOS, named in `queue`. Several USB printers on a powered hub each get their own queue.
+
+   Set `media` to the roll loaded in each printer, for example `{"widthDots": 1200, "heightDots": 900}` for 4×3 in at 300 dpi. Jobs for a different label size skip that printer.
+2. **`PRINTER_HOSTS=192.168.1.50,192.168.1.51`**: a quick way to list network printers without a file.
+3. **CUPS auto-detect**: with neither of the above, the first two CUPS queues on the Mac are used (the old behaviour).
+
+In Admin Actions, **Test Printer Connection** checks the printer you've selected, or every printer when **Any available printer** is selected. To find a PC43t's IP, look on its screen; reserve that address in the router's DHCP settings so it doesn't change.
+
+### 4. Build and run
 
 ```
 npm run build
@@ -107,10 +121,14 @@ The server starts on `http://localhost:3000` and serves the UI from the built `d
 Venue WiFi often has **client isolation** enabled, which blocks devices from reaching each other even on the same network. A travel router avoids this entirely.
 
 ```
-[Participants on your WiFi] --> [Your router] --> [Mac mini] --> [Printer via USB]
+[Participants on your WiFi] --> [Your router] --> [Mac mini]
+                                     |
+                                     +--(ethernet)--> [Printer 1], [Printer 2]
 ```
 
-1. Connect the Mac mini to your router (ethernet or WiFi)
+The router doesn't need an internet uplink. At JSCC 2026 the venue internet couldn't be used, so plan to run fully offline.
+
+1. Connect the Mac mini to your router (ethernet or WiFi), and cable each network printer to a LAN port (or use USB printers on the Mac)
 2. Participants connect to your router's WiFi SSID
 3. That's it — no venue dependency, no IT coordination needed
 

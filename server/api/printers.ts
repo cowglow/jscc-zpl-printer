@@ -1,20 +1,8 @@
-import {exec} from 'child_process';
 import type {FastifyReply, FastifyRequest} from 'fastify';
+import {listPrinters} from '../printQueue.ts';
 
-function getActivePrinters(): Promise<string[]> {
-    return new Promise((resolve) => {
-        exec('lpstat -p', (error, stdout) => {
-            if (error || !stdout.trim()) return resolve([]);
-            const printers = stdout
-                .split('\n')
-                .filter(line => line.startsWith('printer ') && /is (idle|processing)/.test(line))
-                .map(line => line.split(' ')[1]);
-            resolve(printers);
-        });
-    });
-}
-
+// `printers` stays a list of ids for the existing client; `details` carries the rest.
 export async function printers(_request: FastifyRequest, reply: FastifyReply) {
-    const list = await getActivePrinters();
-    reply.send({printers: list});
+    const details = listPrinters();
+    reply.send({printers: details.map(p => p.id), details});
 }

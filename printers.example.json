@@ -1,0 +1,25 @@
+// Copy to printers.json (git-ignored) and edit. Comments are allowed.
+// type "tcp9100": network printer cabled to the router; give it a fixed IP.
+// type "cups":    USB printer through a CUPS queue (macOS); "queue" is the name `lpstat -p` shows.
+// media: the roll loaded in that printer, in dots (300 dpi: 4 in = 1200 dots).
+//        Jobs for a different label size skip this printer. Leave it out to accept any job.
+{
+  "printers": [
+    {
+      "id": "left-desk",
+      "label": "Left desk",
+      "type": "tcp9100",
+      "host": "192.168.1.50",
+      "media": {"widthDots": 1200, "heightDots": 900, "dpi": 300}
+    },
+    {
+      "id": "right-desk",
+      "label": "Right desk",
+      "type": "tcp9100",
+      "host": "192.168.1.51",
+      "media": {"widthDots": 1200, "heightDots": 900, "dpi": 300}
+    }
+    // USB example:
+    // {"id": "usb-1", "label": "USB printer", "type": "cups", "queue": "Intermec_PC43t_300_FP"}
+  ]
+}
