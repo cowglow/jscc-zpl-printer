@@ -12,7 +12,7 @@ Status as of 2026-12-18, branch `editor-and-architecture-change`.
 | Badge, sticker, editor pages | Work in the browser. No automated tests. |
 | ZPL generation | Badge, QR and image-to-ZPL code. No tests that check the output. |
 | API routes | 10 API routes (plus 3 page routes) in `server.ts`, handlers in `server/api/`. No tests. |
-| Tests | 13 tests, server only (`printQueue`, `printers`, `load-participants`, QR golden file). |
+| Tests | 26 tests, server only (`printQueue`, `printers`, `load-participants`, QR golden file, pages and static files). |
 | Type checking | `npm run typecheck` checks the client and the server. |
 | CI | Every pull request: type check, tests and build on Linux; tests on macOS and Windows; the server starts with production packages only. |
 | Docs | README, handbook, design guide and roadmap are current. `ARCHITECTURE.md` and `CHANGELOG.md` are out of date. |
@@ -40,6 +40,7 @@ These unblock everything else. Done on branch `phase-0-foundations`.
 | 0.7 | Cross-platform scripts: `cross-env` and `concurrently` for `dev:server` and `dev:all`. | `npm run dev:all` works on Windows. |
 | 0.8 | Retire `TODO.md` (its printer-interface work is done; the rest is in this plan). | File removed. |
 | 0.9 | Bulk print reads participants from a folder set on the server (`PARTICIPANTS_DIR`, default `sourceDir`), not from a path in the request. | The route ignores any path sent by the browser. |
+| 0.10 | Security upgrades: `@fastify/static` 11 (path traversal fixes; dotfiles no longer served), `fastify` 5.12, `vite` 8.4, `vitest` 4.1.12, `ws` 8.23. CI fails on high or critical `npm audit` findings. | `npm audit` finds 0 vulnerabilities; static-file tests (`server/app.test.ts`) refuse escapes from `dist/` and dotfiles. |
 
 ## Phase 1: Tests for what exists
 

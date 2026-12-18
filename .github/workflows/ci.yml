@@ -61,3 +61,13 @@ jobs:
           done
           cat server.log
           exit 1
+
+  audit:
+    name: Dependency audit (high and critical)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+      - run: npm audit --audit-level=high
