@@ -22,6 +22,19 @@ A running log of where the work stands. The newest entry is at the top. The plan
 
 ## Log
 
+### 2026-12-18 (night): light and dark theme
+
+Branch `light-dark-theme`, built on `printer-readiness` (#19), so merge #19 first.
+
+- **The app and the project homepage follow the system's light or dark setting.** A button switches between Auto, Light and Dark: in the top-right corner of every app page, and in the homepage header. The choice is saved per browser and applied before the page draws, so it doesn't flash.
+- **Role tokens in `theme.css`:** page, surface, text, accent text, button fills, chrome, status. The printer palette stays fixed; the roles switch with the theme. All page styles moved to the roles.
+- **The label stays paper:** the editor and sticker canvases and the badge on the homepage stay white with black text in both themes, as they print.
+- **Dark-mode details:** the JSCC logo gets a white plate in dark (its lettering is black), the editor's text box keeps black text on the white label, and form controls and scrollbars follow the theme.
+- **Contrast in dark:** all text passes WCAG AA, most passes AAA. The numbers are in the [design guide](design/README.md#light-and-dark).
+- **Fixed along the way:** the editor's back link used the button blue as text colour, which broke the "blue text is the darker blue" rule. The homepage said Node 22.6; it now says Node 26.
+- **Checked:** screenshots of the app, admin, editor, sticker page and homepage in both themes; the button cycle and the saved choice in the app and on the homepage. Type check, 50 tests and both builds pass.
+- **Not done:** the design guide PDF and PNGs still show light only. Re-rendering them with a dark page is a follow-up.
+
 ### 2026-12-18 (evening): printer readiness
 
 Branch `printer-readiness`, one PR.

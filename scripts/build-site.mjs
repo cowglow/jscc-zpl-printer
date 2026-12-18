@@ -1,7 +1,8 @@
 // Builds the project homepage (GitHub Pages) into _site/.
 // The page lives in site/; the theme, images and PDFs are copied from the repo
 // so there is one source for each.
-import {cp, mkdir, rm} from 'node:fs/promises';
+import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {stripTypeScriptTypes} from 'node:module';
 
 const out = '_site';
 const files = [
@@ -20,4 +21,8 @@ for (const [from, to] of files) {
     await mkdir(dest.slice(0, dest.lastIndexOf('/')) || out, {recursive: true});
     await cp(from, dest);
 }
-console.log(`Built ${files.length} files into ${out}/`);
+// The theme switch is shared with the app: strip its types for the browser.
+const toggle = await readFile('src/client/lib/theme-toggle.ts', 'utf8');
+await writeFile(`${out}/theme-toggle.js`, stripTypeScriptTypes(toggle));
+
+console.log(`Built ${files.length + 1} files into ${out}/`);

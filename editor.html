@@ -4,6 +4,7 @@
   <meta charset="UTF-8"/>
   <link rel="icon" type="image/svg+xml" href="/vite.svg"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script>/* Apply the saved theme before first paint (see src/client/lib/theme-toggle.ts) */try{var t=localStorage.getItem('jscc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>JSCC Label Editor</title>
   <style>
     #editor-layout {
@@ -43,7 +44,7 @@
     }
 
     nav a {
-      color: var(--accent);
+      color: var(--text-accent);
       text-decoration: none;
       font-weight: 500;
     }

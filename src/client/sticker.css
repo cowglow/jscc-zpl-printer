@@ -39,18 +39,18 @@ h1 {
     width: 6rem;
     padding: 0.5rem;
     font: inherit;
-    border: 1px solid var(--color-silver);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--color-paper);
-    box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.1);
+    background: var(--surface);
+    box-shadow: inset 0 1px 2px var(--shadow-inset);
 }
 
 #drop-zone {
     min-height: 15rem;
     padding: 2.5rem var(--space-3);
-    border: 2px dashed var(--color-slate);
+    border: 2px dashed var(--border-strong);
     border-radius: var(--radius);
-    background: var(--color-paper);
+    background: var(--surface);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -66,13 +66,13 @@ h1 {
 }
 
 #drop-zone small {
-    color: var(--color-muted);
+    color: var(--text-muted);
 }
 
 #drop-zone:hover,
 #drop-zone.drag-over {
-    border-color: var(--color-primary);
-    background: var(--color-primary-tint);
+    border-color: var(--fill-primary);
+    background: var(--tint);
 }
 
 #preview-wrap:not([hidden]) {
@@ -100,12 +100,12 @@ h1 {
 }
 
 #preview-wrap output {
-    color: var(--color-muted);
+    color: var(--text-muted);
 }
 
 input[type="range"] {
     width: 100%;
-    accent-color: var(--color-primary);
+    accent-color: var(--fill-primary);
 }
 
 /* Foundation .button */
@@ -115,15 +115,15 @@ button {
     line-height: 1;
     border: 1px solid transparent;
     border-radius: var(--radius);
-    background: var(--color-primary);
-    color: var(--color-paper);
+    background: var(--fill-primary);
+    color: var(--on-fill);
     cursor: pointer;
     transition: background-color 0.25s ease-out;
 }
 
 button:hover,
 button:focus-visible {
-    background: var(--color-primary-dark);
+    background: var(--fill-primary-hover);
 }
 
 /* Foundation .button.hollow for secondary actions */
@@ -131,15 +131,15 @@ button:focus-visible {
 #rotate-btn,
 #change-btn {
     background: transparent;
-    color: var(--color-primary-dark);
-    border-color: var(--color-primary);
+    color: var(--text-accent);
+    border-color: var(--fill-primary);
 }
 
 #browse-btn:hover,
 #rotate-btn:hover,
 #change-btn:hover {
-    background: var(--color-primary-tint);
-    color: var(--color-primary-dark);
+    background: var(--tint);
+    color: var(--text-accent);
 }
 
 #print-btn {
@@ -155,5 +155,5 @@ button:focus-visible {
 #status {
     margin: 0;
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--text-muted);
 }

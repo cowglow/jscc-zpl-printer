@@ -1,5 +1,6 @@
 import './sticker.css';
 import {imageToZpl, drawImageOnCanvas} from './lib/pngToZpl.ts';
+import {mountThemeToggle} from './lib/theme-toggle.ts';
 
 // ── DOM ──────────────────────────────────────────────────────────────────────
 
@@ -198,3 +199,5 @@ changeBtn.addEventListener('click', () => {
 function setStatus(msg: string) {
     statusEl.textContent = msg;
 }
+
+mountThemeToggle();

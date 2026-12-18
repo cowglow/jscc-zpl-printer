@@ -21,8 +21,8 @@ form > div {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: var(--color-paper);
-    border: 1px solid var(--color-silver);
+    background: var(--surface);
+    border: 1px solid var(--border);
     margin: 0 auto;
     max-width: 600px;
     width: 100%;
@@ -42,7 +42,7 @@ h1 {
 }
 
 div {
-    border: 1px solid var(--color-silver);
+    border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     padding: 1rem;
@@ -57,7 +57,7 @@ div div {
 label {
     font-size: 0.875rem;
     line-height: 1.8;
-    color: var(--color-ink);
+    color: var(--text);
     font-weight: normal;
 }
 
@@ -66,22 +66,22 @@ select,
 textarea {
     padding: 0.75rem 0.5rem;
     font: inherit;
-    border: 1px solid var(--color-silver);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--color-paper);
-    box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.1);
+    background: var(--surface);
+    box-shadow: inset 0 1px 2px var(--shadow-inset);
     transition: border-color 0.25s, box-shadow 0.5s;
     outline: none;
     margin-bottom: var(--space-2);
-    color: var(--color-ink);
+    color: var(--text);
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: var(--color-charcoal);
-    box-shadow: 0 0 5px var(--color-silver);
-    background: var(--color-paper);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 5px var(--border);
+    background: var(--surface);
 }
 
 input:disabled,
@@ -93,7 +93,7 @@ select:disabled {
 
 div:has(input[type="text"]:not(:placeholder-shown)) > label,
 div:has(textarea:not(:placeholder-shown)) > label {
-    color: var(--color-primary-dark);
+    color: var(--text-accent);
 }
 
 /* Foundation .button, large for a kiosk */
@@ -106,18 +106,18 @@ button {
     line-height: 1;
     border: 1px solid transparent;
     border-radius: var(--radius);
-    background: var(--color-primary);
-    color: var(--color-paper);
+    background: var(--fill-primary);
+    color: var(--on-fill);
     transition: background-color 0.25s ease-out;
 }
 
 button:hover,
 button:focus-visible {
-    background: var(--color-primary-dark);
+    background: var(--fill-primary-hover);
 }
 
 button:active {
-    background: var(--color-charcoal);
+    background: var(--chrome);
 }
 
 button:disabled {
@@ -141,20 +141,20 @@ button:disabled {
 
 details {
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--text-muted);
 }
 
 summary {
     cursor: pointer;
-    color: var(--color-primary-dark);
+    color: var(--text-accent);
 }
 
 #dev-banner {
     position: fixed;
     bottom: 1.5rem;
     left: 1.5rem;
-    background: var(--color-charcoal);
-    color: var(--color-paper);
+    background: var(--chrome);
+    color: var(--on-fill);
     font-size: 0.75rem;
     font-weight: bold;
     padding: 0.4rem 0.85rem;
@@ -168,8 +168,8 @@ summary {
     top: 0;
     left: 0;
     right: 0;
-    background: var(--color-alert);
-    color: var(--color-paper);
+    background: var(--fill-alert);
+    color: var(--on-fill);
     font-size: 0.8rem;
     font-weight: 700;
     padding: 0.5rem 1rem;
@@ -189,13 +189,13 @@ summary {
     width: auto;
     padding: 0.75rem 1.25rem;
     font-size: 1rem;
-    background: var(--color-charcoal);
+    background: var(--chrome);
     border-radius: var(--radius);
     z-index: 100;
 }
 
 #admin-dialog {
-    border: 1px solid var(--color-silver);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     width: min(100%, 420px);
     margin: auto;
@@ -220,7 +220,7 @@ summary {
 
 #admin-dialog hr {
     border: none;
-    border-top: 1px solid var(--color-silver);
+    border-top: 1px solid var(--border);
     margin: 0.25rem 0;
 }
 
@@ -233,7 +233,7 @@ summary {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--color-silver);
+    border-top: 1px solid var(--border);
 }
 
 .printer-status {
@@ -241,7 +241,7 @@ summary {
     align-items: center;
     gap: 0.5rem;
     padding: 0.4rem 0;
-    border-bottom: 1px solid var(--color-silver);
+    border-bottom: 1px solid var(--border);
 }
 
 .printer-status__name {
@@ -254,18 +254,18 @@ summary {
 .printer-status__state {
     font-size: 0.875rem;
     padding: 0.1rem 0.5rem;
-    color: var(--color-success);
-    background: var(--color-success-fill);
+    color: var(--success);
+    background: var(--success-fill);
 }
 
 .printer-status--printing .printer-status__state {
-    color: var(--color-primary-dark);
-    background: var(--color-primary-tint);
+    color: var(--text-accent);
+    background: var(--tint);
 }
 
 .printer-status--down .printer-status__state {
-    color: var(--color-alert);
-    background: var(--color-alert-fill);
+    color: var(--alert);
+    background: var(--alert-fill);
 }
 
 #admin-dialog .printer-status__recover {
@@ -279,7 +279,7 @@ summary {
 #admin-printer-summary {
     margin: 0.4rem 0 0;
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--text-muted);
 }
 
 #admin-dialog::backdrop {
@@ -304,7 +304,7 @@ summary {
     width: 3.5rem;
     height: 3.5rem;
     border: 5px solid rgba(255, 255, 255, 0.25);
-    border-top-color: var(--color-primary);
+    border-top-color: var(--fill-primary);
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
 }

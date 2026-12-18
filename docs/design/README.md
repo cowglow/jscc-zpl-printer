@@ -37,12 +37,41 @@ The grays were sampled from a photo of the printer and neutralized (the photo ha
 
 **Blue text is always `--color-primary-dark`.** Plain `#1779BA` is 4.6:1 on white but only 4.0:1 on mist and tint, below WCAG AA.
 
-The old variable names (`--accent`, `--text`, `--muted`, `--border`, `--input-bg`, `--disabled-*`) are kept in `theme.css` as aliases so older markup keeps working. New code should use the `--color-*` names.
+## Light and dark
+
+The app and the project homepage follow the system setting (**Auto**), and a button in the corner (app) or the header (homepage) switches between **Auto**, **Light** and **Dark**. The choice is saved per browser in `localStorage` (`jscc-theme`). An inline script in each page's `<head>` applies it before the first paint, and `src/client/lib/theme-toggle.ts` is the button.
+
+Pages use **role tokens**, not the palette. The palette above is fixed. The roles switch with the theme:
+
+| Role | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | mist `#EDEEF0` | `#1B1F25` | page |
+| `--surface` | paper `#FEFEFE` | `#252B33` | cards, inputs, dialogs |
+| `--border` | silver `#C8CBCF` | `#4A5462` | borders, input outlines |
+| `--border-strong` | slate | slate | dashed outlines, rules |
+| `--border-focus` | charcoal | silver | focused input |
+| `--text` | ink `#0A0A0A` | `#EDEEF0` | body text |
+| `--text-muted` | `#4D5561` | `#AEB5BD` | hints, captions |
+| `--text-accent` | `#105A8C` | `#7DBCEB` | blue text and links |
+| `--link-hover` | charcoal | paper | hovered links |
+| `--fill-primary` / `-hover` | `#1779BA` / `#105A8C` | the same | buttons, with `--on-fill` (white) text |
+| `--tint` | `#E3EEF7` | `#1D3A52` | selected, hover, drag-over |
+| `--chrome` | charcoal `#404A58` | the same | header, footer, code blocks, dark buttons |
+| `--focus` | `#1779BA` | `#4FA3DD` | focus rings |
+| `--success`, `--warning`, `--alert` (+ `-fill`) | Foundation colours | `#6FD69A`, `#F2C14E`, `#FF8A75` on dark fills | status |
+| `--logo-plate` | transparent | paper | backing for logos with black lettering |
+
+Contrast in dark, on the page / on surfaces: text 14.3 / 12.3, muted 8.0 / 6.9, blue text 8.1 / 7.0, success 9.3 / 8.0, warning 9.9 / 8.5, alert 7.2 / 6.2, and blue text on tint 5.8. All pass WCAG AA; most pass AAA. Focus rings are 5.2:1 or better.
+
+**The label stays paper.** Anything that shows the physical label (the editor and sticker canvases, the badge drawn on the homepage) uses the palette, not the roles, so it's white with black text in both themes, as it prints.
+
+The old variable names (`--accent`, `--text`, `--muted`, `--border`, `--input-bg`, `--disabled-*`) are kept in `theme.css` as aliases so older markup keeps working. New code should use the role names.
 
 ## Rules
 
 Do:
-- use tokens from `theme.css`, never raw hex in components
+- use role tokens from `theme.css` (`--surface`, `--text`, …), never raw hex or palette colours in components, so dark mode works
+- check new screens in both themes
 - keep corners square; circles only for step badges and spinners
 - make secondary actions hollow buttons
 - separate areas with mist fills or 1px silver borders
