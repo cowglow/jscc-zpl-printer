@@ -9,8 +9,8 @@ export type Participant = {
         placeFamilyNameFirst?: boolean;
         hideFamilyNameOnWebsite?: boolean;
     };
-    company: string;
-    tags: string[];
+    company?: string;
+    tags?: string[];
 };
 
 export type LabelData = {
@@ -31,9 +31,15 @@ export async function parseParticipantJson(filePath: string): Promise<Participan
 }
 
 export function createLabelDataFromParticipant(data: Participant): LabelData {
+    const {givenName, familyName, placeFamilyNameFirst, hideFamilyNameOnWebsite} = data.realName;
+    const showFamilyName = !hideFamilyNameOnWebsite && Boolean(familyName);
+    const name = !showFamilyName ? givenName
+        : placeFamilyNameFirst ? `${familyName} ${givenName}`
+        : `${givenName} ${familyName}`;
     return {
-        name: `${data.realName.givenName}${!data.realName?.hideFamilyNameOnWebsite ? ` ${data.realName.familyName}` : ""}`,
-        company: String(data.company),
-        tags: data.tags
+        name,
+        // Registration files may leave these out; print a blank line, not "undefined".
+        company: data.company == null ? '' : String(data.company),
+        tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     }
 }
