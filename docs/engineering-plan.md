@@ -10,9 +10,9 @@ Status as of 2026-12-18, branch `main` (PRs #12, #13 and #14 merged).
 |---|---|
 | Printer interface | `tcp9100` and `cups` adapters, `printers.json`, queue with roll matching and retry. Unit tested with fake printers. **Not yet tested on real printers.** |
 | Badge, sticker, editor pages | Work in the browser. No automated tests. |
-| ZPL generation | Badge, QR and image-to-ZPL code. No tests that check the output. |
+| ZPL generation | Badge, QR and image-to-ZPL code. Badge and QR output pinned by golden files; image-to-ZPL not tested yet. |
 | API routes | 10 API routes (plus 3 page routes) in `server.ts`, handlers in `server/api/`. No tests. |
-| Tests | 26 tests, server only (`printQueue`, `printers`, `load-participants`, QR golden file, pages and static files). |
+| Tests | 38 tests: `printQueue`, `printers`, `load-participants`, badge and QR golden files, pages and static files. |
 | Type checking | `npm run typecheck` checks the client and the server. |
 | CI | Every pull request: type check, tests and build on Linux; tests on macOS and Windows; the server starts with production packages only. |
 | Docs | README, handbook, design guide and roadmap are current. `ARCHITECTURE.md` and `CHANGELOG.md` are out of date. |
@@ -48,7 +48,7 @@ Cover today's behaviour before we change it in milestone 2.
 
 | # | Test | How |
 |---|---|---|
-| 1.1 | Badge ZPL golden files | Default badge, long name, missing company, many tags, non-ASCII names (ä, ß, é, emoji). Compare to `test/golden/*.zpl`. |
+| 1.1 | Badge ZPL golden files ✅ | Default badge, long name, no company, no tags, many tags, non-ASCII names (ä, ß, é, emoji), and `^`/`~` in the text. Compare to `test/golden/badge-*.zpl`. Plus the bulk-print path from a participant file. |
 | 1.2 | QR label ZPL golden file ✅ | Fixed URL, fixed label size (`test/golden/qr-label-1200x900.zpl`). |
 | 1.3 | Image to ZPL (`pngToZpl`) | Small fixture images: all black, all white, a checkerboard; check `^GFA` size and bytes. Rotation and scale. |
 | 1.4 | API routes | `fastify.inject()` with the queue using fake printers: `/print`, `/print-qr`, `/printers`, `/status`, `/jobs/:id`, `/test-printer`, `/server-info`, jam and recover. Check status codes and bodies, including bad input (empty name, huge body, wrong types). |
@@ -58,6 +58,17 @@ Cover today's behaviour before we change it in milestone 2.
 | 1.8 | Client logic | Vitest with `happy-dom` for the editor state and the form: what gets posted for a given input. Rendering stays a manual check. |
 
 Target: every file in `server/` has a test file, and the badge output is pinned by golden files.
+
+### Known issues found by the tests
+
+Pinned as they are today, so each fix shows up as a reviewed change to a test or golden file.
+
+| Issue | Where | Fix in |
+|---|---|---|
+| Text is not escaped: a `^` or `~` in a name, company or tag reaches the printer as a ZPL command (for example `~JR` resets it). | `create-jscc-label.ts` | Milestone 2: encode field data with `^FH`. A full fix also means the server builds the ZPL from the data, because `/print` accepts raw ZPL from the browser today (milestones 4 and 7). |
+| A participant file with no `company` prints the word "undefined". | `createLabelDataFromParticipant` in `server/utils/helper.ts` | Next small fix |
+| `placeFamilyNameFirst` in a participant file is ignored. | the same | Next small fix |
+| `src/client/templates/generate-jscc-zpl.ts` is an older copy of the badge that nothing uses. | | Delete in milestone 2 |
 
 ## Phase 2: Real printers at home
 
@@ -125,7 +136,7 @@ Pass: every badge prints once, nothing needs the internet, and setup takes under
 ## Next steps
 
 1. ~~Phase 0 in one pull request.~~ Done.
-2. Golden files for the badge label (1.1), before any label code changes. The QR golden file (1.2) is done.
+2. ~~Golden files for the badge label (1.1).~~ Done, with the QR golden file (1.2).
 3. Fake printer behaviours (1.7), so each hardware surprise can become a test straight away.
 4. Printer sessions 1–3 on the two home printers (network), then session 4 (USB). See the [printer hookup roadmap](printer-hookup.md). Then mark milestone 3 done in the roadmap.
 5. API tests with `fastify.inject()` (1.4).
