@@ -2,7 +2,7 @@
  * Design tokens and base styles.
  * Style principle: Foundation for Sites defaults (type, spacing, radius 0,
  * buttons, inputs, callouts), coloured with the greys of the Intermec PC43t.
- * See docs/DESIGN.md. No web fonts: the app must work offline.
+ * See docs/design/README.md. No web fonts: the app must work offline.
  */
 
 :root {
@@ -44,15 +44,98 @@
 
     --overlay: rgba(10, 10, 10, 0.55);
 
-    /* Older names still used around the app */
-    --accent: var(--color-primary);
-    --text: var(--color-ink);
-    --label: var(--color-ink);
-    --muted: var(--color-muted);
+    /*
+     * Roles: what the page uses. The palette above stays fixed; the roles
+     * switch between light and dark. Anything that stands for the physical
+     * label (canvas previews, the drawn badge) uses the palette, not the
+     * roles, so it stays white paper in both themes.
+     */
+    color-scheme: light;
+    --bg: var(--color-mist);                    /* page */
+    --surface: var(--color-paper);              /* cards, inputs, dialogs */
     --border: var(--color-silver);
-    --input-bg: var(--color-paper);
-    --disabled-bg: var(--color-mist);
-    --disabled-text: var(--color-slate);
+    --border-strong: var(--color-slate);        /* dashed drop zones, rules */
+    --border-focus: var(--color-charcoal);      /* focused input */
+    --text: var(--color-ink);
+    --text-muted: var(--color-muted);
+    --text-accent: var(--color-primary-dark);   /* blue text and links */
+    --link-hover: var(--color-charcoal);
+    --fill-primary: var(--color-primary);       /* buttons; white text on it */
+    --fill-primary-hover: var(--color-primary-dark);
+    --fill-alert: var(--color-alert);           /* banners with white text */
+    --on-fill: var(--color-paper);              /* text on fills and chrome */
+    --tint: var(--color-primary-tint);          /* selected, hover, drag-over */
+    --chrome: var(--color-charcoal);            /* header, footer, dark buttons, code */
+    --on-chrome: #ECEDEF;
+    --on-chrome-muted: #B9C0C8;
+    --on-chrome-link: #8CC1EA;
+    --focus: var(--color-primary);
+    --shadow-inset: rgba(10, 10, 10, 0.1);
+    --callout-border: rgba(10, 10, 10, 0.25);
+    --logo-plate: transparent;                  /* behind logos with black lettering */
+    /* Status text and fills (callouts, printer states) */
+    --success: var(--color-success);  --success-fill: var(--color-success-fill);
+    --warning: var(--color-warning);  --warning-fill: var(--color-warning-fill);
+    --alert: var(--color-alert);      --alert-fill: var(--color-alert-fill);
+
+    /* Older names still used around the app */
+    --accent: var(--fill-primary);
+    --label: var(--text);
+    --muted: var(--text-muted);
+    --input-bg: var(--surface);
+    --disabled-bg: var(--bg);
+    --disabled-text: var(--border-strong);
+}
+
+/*
+ * Dark theme: the printer's charcoal, deepened. Used when the system asks for
+ * dark and the visitor hasn't picked a theme, or when they pick dark
+ * (data-theme on <html>, set by theme-toggle). Contrast in docs/design/README.md.
+ */
+/* Keep these two dark blocks the same. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #1B1F25;
+        --surface: #252B33;
+        --border: #4A5462;
+        --border-strong: var(--color-slate);
+        --border-focus: var(--color-silver);
+        --text: #EDEEF0;
+        --text-muted: #AEB5BD;
+        --text-accent: #7DBCEB;
+        --link-hover: #FEFEFE;
+        --tint: #1D3A52;
+        --focus: #4FA3DD;
+        --overlay: rgba(0, 0, 0, 0.65);
+        --shadow-inset: rgba(0, 0, 0, 0.35);
+        --callout-border: rgba(255, 255, 255, 0.2);
+        --logo-plate: var(--color-paper);
+        --success: #6FD69A;  --success-fill: #183A27;
+        --warning: #F2C14E;  --warning-fill: #3B3113;
+        --alert: #FF8A75;    --alert-fill: #4A221B;
+    }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1B1F25;
+    --surface: #252B33;
+    --border: #4A5462;
+    --border-strong: var(--color-slate);
+    --border-focus: var(--color-silver);
+    --text: #EDEEF0;
+    --text-muted: #AEB5BD;
+    --text-accent: #7DBCEB;
+    --link-hover: #FEFEFE;
+    --tint: #1D3A52;
+    --focus: #4FA3DD;
+    --overlay: rgba(0, 0, 0, 0.65);
+    --shadow-inset: rgba(0, 0, 0, 0.35);
+    --callout-border: rgba(255, 255, 255, 0.2);
+    --logo-plate: var(--color-paper);
+    --success: #6FD69A;  --success-fill: #183A27;
+    --warning: #F2C14E;  --warning-fill: #3B3113;
+    --alert: #FF8A75;    --alert-fill: #4A221B;
 }
 
 html {
@@ -63,8 +146,8 @@ body {
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: var(--leading);
-    color: var(--color-ink);
-    background: var(--color-mist);
+    color: var(--text);
+    background: var(--bg);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -79,28 +162,60 @@ code, kbd, pre, output {
     font-family: var(--font-mono);
 }
 
-/* Blue text is always --color-primary-dark: plain --color-primary is only 4.0:1 on mist and tint */
+/* Blue text is always --text-accent: plain --color-primary is only 4.0:1 on mist and tint */
 a {
-    color: var(--color-primary-dark);
+    color: var(--text-accent);
 }
 
 a:hover,
 a:focus {
-    color: var(--color-charcoal);
+    color: var(--link-hover);
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
 }
 
 /* Foundation .callout, usable anywhere */
 .callout {
     padding: var(--space-2);
-    border: 1px solid rgba(10, 10, 10, 0.25);
+    border: 1px solid var(--callout-border);
     border-radius: var(--radius);
-    background: var(--color-paper);
+    background: var(--surface);
 }
-.callout.success { background: var(--color-success-fill); color: var(--color-success); }
-.callout.warning { background: var(--color-warning-fill); color: var(--color-warning); }
-.callout.alert   { background: var(--color-alert-fill);   color: var(--color-alert); }
+.callout.success { background: var(--success-fill); color: var(--success); }
+.callout.warning { background: var(--warning-fill); color: var(--warning); }
+.callout.alert   { background: var(--alert-fill);   color: var(--alert); }
+
+/* Theme switch (src/client/lib/theme-toggle.ts) */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: auto;
+    margin: 0;
+    padding: 0.4rem 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+.theme-toggle:hover { background: var(--tint); color: var(--text); }
+.theme-toggle svg { width: 1rem; height: 1rem; flex: none; }
+.brand-logo {
+    box-sizing: border-box;
+    background: var(--logo-plate);
+    padding: 0.25rem 0.5rem;
+}
+
+.theme-toggle--corner {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 100;
+}

@@ -183,6 +183,7 @@ function createTextOverlay(): HTMLTextAreaElement {
     'border:2px solid #b06bff',
     'border-radius:4px',
     'background:rgba(255,255,255,0.97)',
+    'color:#0A0A0A', // edits text on the white label, in either theme
     'font-family:Verdana,sans-serif',
     'padding:2px 4px',
     'box-sizing:border-box',

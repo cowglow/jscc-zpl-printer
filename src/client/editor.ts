@@ -2,6 +2,7 @@ import './style.css';
 import { initEditor } from './canvas/editor.ts';
 import { setLabelSize } from './canvas/config.ts';
 import { PRINTER_STORAGE_KEY } from '../shared/constants.ts';
+import { mountThemeToggle } from './lib/theme-toggle.ts';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#label-preview');
 const form   = document.querySelector<HTMLFormElement>('#editor-form');
@@ -32,3 +33,5 @@ async function boot(): Promise<void> {
 }
 
 boot();
+
+mountThemeToggle();

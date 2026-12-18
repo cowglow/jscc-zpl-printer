@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Apply the saved theme before first paint (see src/client/lib/theme-toggle.ts) */try{var t=localStorage.getItem('jscc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>JSCC ZPL Printer · Badge and sticker printing for events</title>
 <meta name="description" content="Print conference badges and stickers on Intermec PC43t label printers. Works offline, on its own network, with more than one printer.">
 <link rel="stylesheet" href="theme.css">
@@ -19,6 +20,7 @@
       <a href="#docs">Docs</a>
       <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/cowglow/jscc-zpl-printer">GitHub</a>
+      <span id="theme-slot"></span>
     </nav>
   </div>
 </header>
@@ -110,7 +112,7 @@
     <div class="wrap two">
       <div>
         <h2>Get started</h2>
-        <p>You need Node.js 22.6 or newer, at least one Intermec PC43t (300 dpi) and a label roll for each printer.</p>
+        <p>You need Node.js 26 LTS (26.15 or newer), at least one Intermec PC43t (300 dpi) and a label roll for each printer.</p>
 <pre><code>git clone https://github.com/cowglow/jscc-zpl-printer.git
 cd jscc-zpl-printer
 npm install
@@ -185,5 +187,9 @@ npm run server</code></pre>
   </div>
 </footer>
 
+<script type="module">
+  import {mountThemeToggle} from './theme-toggle.js';
+  mountThemeToggle(document.getElementById('theme-slot'));
+</script>
 </body>
 </html>
