@@ -24,6 +24,14 @@ A three-page guide to the setup at an event: the offline network, how the label 
 
 ![Each PC43t, roll changes and fixes](docs/handbook/3-printer-prep-and-troubleshooting.png)
 
+## Design guide
+
+The app, handbook and mockups follow Foundation for Sites defaults, colored with the grays and blue of the PC43t. The tokens are in [`src/client/theme.css`](src/client/theme.css); the rules are in [`docs/design`](docs/design/README.md).
+
+**[Download the design guide as PDF](docs/design/design-guide.pdf)** (3 A4 pages).
+
+![Colors from the printer](docs/design/design-guide-1.png)
+
 ---
 
 ## Hardware Setup

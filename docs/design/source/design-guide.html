@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JSCC label printer · Design guide</title>
+<!-- The guide is drawn with the app's real tokens. -->
+<link rel="stylesheet" href="../../../src/client/theme.css">
+<style>
+@page { size: 794px 1123px; margin: 0; }
+html, body { margin: 0; background: var(--color-paper); }
+.pg { width: 794px; height: 1123px; box-sizing: border-box; padding: 44px 48px; overflow: hidden; break-after: page; display: flex; flex-direction: column; gap: 18px; }
+* { box-sizing: border-box; }
+.pg:last-child { break-after: auto; }
+.eyebrow { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary-dark); }
+.eyebrow span:last-child { color: var(--color-muted); }
+h1 { margin: 0; font-size: 40px; line-height: 1.1; }
+h2 { margin: 0; font-size: 20px; }
+p { margin: 0; }
+.lede { font-size: 15px; color: var(--color-ink); }
+.small { font-size: 12px; color: var(--color-muted); }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.principles div { background: var(--color-mist); padding: 12px 14px; font-size: 13px; }
+.principles b { display: block; margin-bottom: 3px; font-size: 14px; }
+
+.colors { display: flex; gap: 24px; }
+.swatches { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 20px; align-content: start; }
+.sw { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.35; }
+.chip { flex: none; width: 48px; height: 48px; border: 1px solid rgba(10,10,10,0.15); box-sizing: border-box; }
+.sw b { font-size: 13px; }
+.sw code { font-size: 11px; color: var(--color-muted); }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead tr { background: #F8F8F8; }
+th, td { text-align: left; padding: 6px 10px; }
+tbody tr:nth-child(even) { background: #F1F1F1; }
+table { border: 1px solid var(--color-silver); }
+.pass { color: var(--color-success); font-weight: bold; }
+.fail { color: var(--color-alert); font-weight: bold; }
+
+.two { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; }
+.spec { display: flex; flex-direction: column; gap: 6px; }
+.spec div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--color-mist); padding-bottom: 4px; }
+.spec small { font-size: 11px; color: var(--color-muted); white-space: nowrap; font-family: var(--font-mono); }
+.comp { display: flex; flex-direction: column; gap: 12px; }
+.comp-grid .comp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; align-items: start; }
+.comp-grid .comp > h2 { grid-column: 1 / -1; }
+.comp-grid .comp > .button.kiosk { grid-column: 1 / -1; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.cg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.button { font: inherit; font-size: 13px; line-height: 1; padding: 0.85em 0.9em; border: 1px solid transparent; border-radius: var(--radius); background: var(--color-primary); color: var(--color-paper); }
+.button.hover { background: var(--color-primary-dark); }
+.button.hollow { background: transparent; color: var(--color-primary-dark); border-color: var(--color-primary); }
+.button.dark { background: var(--color-charcoal); }
+.button.disabled { opacity: 0.25; }
+.button.kiosk { display: block; width: 100%; font-size: 18px; padding: 16px; }
+.field { display: flex; flex-direction: column; font-size: 14px; line-height: 1.8; }
+.field input { font: inherit; font-size: 15px; padding: 8px; border: 1px solid var(--color-silver); border-radius: 0; background: var(--color-paper); box-shadow: inset 0 1px 2px rgba(10,10,10,0.1); }
+.field input.focus { border-color: var(--color-charcoal); box-shadow: 0 0 5px var(--color-silver); }
+.callout { font-size: 12.5px; padding: 8px 12px; }
+.switch { width: 48px; height: 26px; background: var(--color-primary); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; background: var(--color-paper); }
+.switch.off { background: var(--color-silver); }
+.switch.off::after { right: auto; left: 3px; }
+.badge { width: 26px; height: 26px; border-radius: 50%; background: var(--color-primary); color: var(--color-paper); font-size: 13px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; }
+.label { font-size: 12px; padding: 4px 8px; background: var(--color-charcoal); color: var(--color-paper); }
+.label.ok { background: var(--color-success-fill); color: var(--color-success); }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rules ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.rules h3 { margin: 0; font-size: 15px; font-weight: bold; }
+.do h3 { color: var(--color-success); }
+.dont h3 { color: var(--color-alert); }
+</style>
+<script>
+  // ?page=2 shows a single page (used to render one PNG per page).
+  addEventListener('DOMContentLoaded', () => {
+    const page = new URLSearchParams(location.search).get('page');
+    if (page) document.querySelectorAll('.pg').forEach((el, i) => { if (String(i + 1) !== page) el.remove(); });
+  });
+</script>
+</head>
+<body>
+
+<section class="pg">
+  <div class="eyebrow"><span>JSCC label printer · Design guide</span><span>1 of 3</span></div>
+  <h1>Foundation, in the printer's colors</h1>
+  <p class="lede">Everything follows Foundation for Sites defaults. The colors come from the Intermec PC43t on the desk, so screens, handbook and hardware look like one kit. Tokens live in <code>src/client/theme.css</code>.</p>
+
+  <div class="principles">
+    <div><b>Foundation first</b>Helvetica Neue stack, 16px / 1.5, normal-weight headings, square corners, flat surfaces. No shadows.</div>
+    <div><b>Works offline</b>No web fonts, no CDNs. The venue internet may not work, so nothing on screen may need it.</div>
+    <div><b>Built for a kiosk</b>Touch targets 44px or more. One blue action per screen. Text readable from arm's length.</div>
+  </div>
+
+  <h2>Colors from the printer</h2>
+  <p class="small" style="margin-top: -10px">The grays come from the PC43t's cover, top deck and side panels; the blue from its keys, darkened to Foundation's primary.</p>
+  <div class="colors">
+    <div class="swatches">
+      <div class="sw"><span class="chip" style="background:#404A58"></span><span><b>Charcoal</b><br><code>--color-charcoal #404A58</code><br>Front cover. Dark blocks, admin nav, code.</span></div>
+      <div class="sw"><span class="chip" style="background:#839098"></span><span><b>Slate</b><br><code>--color-slate #839098</code><br>Top deck. Rules and dashed outlines, never text.</span></div>
+      <div class="sw"><span class="chip" style="background:#C8CBCF"></span><span><b>Silver</b><br><code>--color-silver #C8CBCF</code><br>Side panel. Borders, input outlines, off switches.</span></div>
+      <div class="sw"><span class="chip" style="background:#EDEEF0"></span><span><b>Mist</b><br><code>--color-mist #EDEEF0</code><br>Side panel, lighter. Page and panel fills.</span></div>
+      <div class="sw"><span class="chip" style="background:#1779BA"></span><span><b>Blue</b><br><code>--color-primary #1779BA</code><br>Blue keys. Fills only: buttons, badges, strokes.</span></div>
+      <div class="sw"><span class="chip" style="background:#105A8C"></span><span><b>Dark blue</b><br><code>--color-primary-dark #105A8C</code><br>All blue text and links, and hover.</span></div>
+      <div class="sw"><span class="chip" style="background:#E3EEF7"></span><span><b>Blue tint</b><br><code>--color-primary-tint #E3EEF7</code><br>Selected and hover backgrounds.</span></div>
+      <div class="sw"><span class="chip" style="background:#FEFEFE"></span><span><b>Paper</b><br><code>--color-paper #FEFEFE</code><br>Foundation white. Cards, inputs.</span></div>
+      <div class="sw"><span class="chip" style="background:#0A0A0A"></span><span><b>Ink</b><br><code>--color-ink #0A0A0A</code><br>Foundation black. Body text.</span></div>
+      <div class="sw"><span class="chip" style="background:#4D5561"></span><span><b>Muted</b><br><code>--color-muted #4D5561</code><br>Secondary text and hints.</span></div>
+      <div class="sw"><span class="chip" style="background:#E1FAEA"></span><span><b>Success</b><br><code>#1B6B3A on #E1FAEA</code><br>Printer ready, job done.</span></div>
+      <div class="sw"><span class="chip" style="background:#FFF3D9"></span><span><b>Warning</b><br><code>#5C4200 on #FFF3D9</code><br>Heads-ups and "for now" notes.</span></div>
+      <div class="sw"><span class="chip" style="background:#F7E4E1"></span><span><b>Alert</b><br><code>#A8321F on #F7E4E1</code><br>Errors, jams, revoke. Demo banner.</span></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="pg">
+  <div class="eyebrow"><span>JSCC label printer · Design guide</span><span>2 of 3</span></div>
+  <h1>Contrast and type</h1>
+  <h2>Contrast (WCAG AA needs 4.5:1 for normal text)</h2>
+  <table>
+    <thead><tr><th scope="col" style="width: 44%">Text on background</th><th scope="col" style="width: 16%">Ratio</th><th scope="col" style="width: 40%">Use it for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ink on paper or mist</th><td><span class="pass">19.6 / 17.1</span></td><td>All body text</td></tr>
+      <tr><th scope="row">Muted on paper or mist</th><td><span class="pass">7.5 / 6.5</span></td><td>Hints, captions</td></tr>
+      <tr><th scope="row">Paper on blue / charcoal</th><td><span class="pass">4.6 / 8.9</span></td><td>Button labels, dark blocks</td></tr>
+      <tr><th scope="row">Dark blue on paper, mist or tint</th><td><span class="pass">7.3+</span></td><td>Links, blue headings</td></tr>
+      <tr><th scope="row">Blue #1779BA on mist or tint</th><td><span class="fail">4.0</span></td><td>Never as text. Use dark blue.</td></tr>
+      <tr><th scope="row">Slate on paper</th><td><span class="fail">3.2</span></td><td>Never as text. Lines only.</td></tr>
+    </tbody>
+  </table>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+      <h2>Type scale (Foundation, large screens)</h2>
+      <div class="spec">
+        <div><span style="font-size: 48px; line-height: 1.1">Heading 1</span><small>3rem · 48px</small></div>
+        <div><span style="font-size: 40px; line-height: 1.15">Heading 2</span><small>2.5rem · 40px</small></div>
+        <div><span style="font-size: 31px">Heading 3</span><small>1.9375rem · 31px</small></div>
+        <div><span style="font-size: 25px">Heading 4</span><small>1.5625rem · 25px</small></div>
+        <div><span style="font-size: 20px">Heading 5</span><small>1.25rem · 20px</small></div>
+        <div><span style="font-size: 16px">Body text, line height 1.5</span><small>1rem · 16px</small></div>
+        <div><span style="font-size: 14px">Form label</span><small>0.875rem · 14px</small></div>
+        <div><span style="font-size: 14px; font-family: var(--font-mono)">printers.json</span><small>mono · 14px</small></div>
+      </div>
+      <p class="small">Headings are normal weight, as in Foundation. Bold is for short labels inside cards. Phones step headings down (h1 1.5rem). Font: Helvetica Neue, Helvetica, Roboto, Arial.</p>
+    </div>
+
+
+</section>
+
+<section class="pg">
+  <div class="eyebrow"><span>JSCC label printer · Design guide</span><span>3 of 3</span></div>
+  <h1>Components and rules</h1>
+
+  <div class="cg">
+    <div class="stack">
+      <h2>Buttons</h2>
+      <div class="row">
+        <span class="button">Primary</span>
+        <span class="button hover">Hover</span>
+        <span class="button hollow">Hollow</span>
+      </div>
+      <div class="row">
+        <span class="button dark">Admin</span>
+        <span class="button disabled">Disabled</span>
+      </div>
+      <span class="button kiosk" style="text-align: center">Print badge</span>
+      <p class="small">Kiosk action: full width, 18px, at least 52px tall. Square corners. Hover turns dark blue, pressed turns charcoal.</p>
+    </div>
+    <div class="stack">
+      <h2>Form fields</h2>
+      <label class="field">Name<input value="Ada Lovelace"></label>
+      <label class="field">Company (focused)<input class="focus" value="Analytical Engines"></label>
+      <p class="small">Labels 14px above the field. Inputs: paper fill, silver border, inset shadow. Focus: charcoal border.</p>
+    </div>
+    <div class="stack">
+      <h2>Callouts</h2>
+      <div class="callout">Neutral: information.</div>
+      <div class="callout success">Success: printer ready.</div>
+      <div class="callout warning">Warning: load the same roll in both printers.</div>
+      <div class="callout alert">Alert: printer at 192.168.1.50 is unreachable.</div>
+    </div>
+    <div class="stack">
+      <h2>Switches, badges, labels</h2>
+      <div class="row" style="gap: 12px">
+        <span class="switch"></span><span style="font-size: 13px">Sticker printing on</span>
+      </div>
+      <div class="row" style="gap: 12px">
+        <span class="switch off"></span><span style="font-size: 13px">Photo booth off</span>
+      </div>
+      <div class="row" style="gap: 12px">
+        <span class="badge">3</span>
+        <span class="label">Admin</span>
+        <span class="label ok">Printer ready</span>
+      </div>
+      <p class="small">Admin feature flags use square switches. Circles are kept for step badges and spinners.</p>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="do">
+      <h3>Do</h3>
+      <ul>
+        <li>Use tokens from <code>theme.css</code>, never raw hex in components.</li>
+        <li>Keep corners square (<code>--radius: 0</code>). Circles only for badges, steps and spinners.</li>
+        <li>One solid blue button per screen. Secondary actions are hollow.</li>
+        <li>Separate areas with mist fills or silver 1px borders.</li>
+        <li>Make every tap target at least 44px tall.</li>
+        <li>Show status with callouts and labels in words, not color alone.</li>
+      </ul>
+    </div>
+    <div class="dont">
+      <h3>Don't</h3>
+      <ul>
+        <li>Load fonts, icons or scripts from the internet.</li>
+        <li>Put #1779BA or slate on gray as text.</li>
+        <li>Add shadows, gradients or rounded cards.</li>
+        <li>Use bold headings; weight comes from size.</li>
+        <li>Style the label preview with UI fonts: it shows what the printer prints.</li>
+        <li>Bring back the JSCC purple outside the event logo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
