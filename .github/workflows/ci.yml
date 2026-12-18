@@ -1,0 +1,63 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Type check, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+      - run: npm run build:site
+
+  server-tests:
+    name: Server tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  production-install:
+    name: Server starts with production dependencies only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Start the server and request the home page
+        shell: bash
+        run: |
+          mkdir -p dist && echo '<!doctype html><title>ci</title>' > dist/index.html
+          PORT=3005 PRINTER_HOSTS=127.0.0.1:9 node server.ts > server.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:3005/ > /dev/null && { echo "server is up"; exit 0; }
+            sleep 0.5
+          done
+          cat server.log
+          exit 1

@@ -97,7 +97,7 @@ if (participantLabelsButton) {
             const response = await fetch('/participants', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({printerName, sourceDir: 'sourceDir'}),
+                body: JSON.stringify({printerName}),
             });
             if (response.ok) {
                 alert('✅ Participant labels sent to printer!');
