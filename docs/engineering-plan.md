@@ -12,7 +12,7 @@ Status as of 2026-12-18, branch `main` (PRs #12, #13 and #14 merged).
 | Badge, sticker, editor pages | Work in the browser. No automated tests. |
 | ZPL generation | Badge, QR and image-to-ZPL code. Badge and QR output pinned by golden files; image-to-ZPL not tested yet. |
 | API routes | 10 API routes (plus 3 page routes) in `server.ts`, handlers in `server/api/`. No tests. |
-| Tests | 38 tests: `printQueue`, `printers`, `load-participants`, badge and QR golden files, pages and static files. |
+| Tests | 40 tests: `printQueue`, `printers`, `load-participants`, badge and QR golden files, pages and static files. |
 | Type checking | `npm run typecheck` checks the client and the server. |
 | CI | Every pull request: type check, tests and build on Linux; tests on macOS and Windows; the server starts with production packages only. |
 | Docs | README, handbook, design guide and roadmap are current. `ARCHITECTURE.md` and `CHANGELOG.md` are out of date. |
@@ -66,8 +66,8 @@ Pinned as they are today, so each fix shows up as a reviewed change to a test or
 | Issue | Where | Fix in |
 |---|---|---|
 | Text is not escaped: a `^` or `~` in a name, company or tag reaches the printer as a ZPL command (for example `~JR` resets it). | `create-jscc-label.ts` | Milestone 2: encode field data with `^FH`. A full fix also means the server builds the ZPL from the data, because `/print` accepts raw ZPL from the browser today (milestones 4 and 7). |
-| A participant file with no `company` prints the word "undefined". | `createLabelDataFromParticipant` in `server/utils/helper.ts` | Next small fix |
-| `placeFamilyNameFirst` in a participant file is ignored. | the same | Next small fix |
+| ~~A participant file with no `company` prints the word "undefined".~~ Fixed: it prints a blank line. A file with no `tags` no longer fails. | `createLabelDataFromParticipant` in `server/utils/helper.ts` | Done |
+| ~~`placeFamilyNameFirst` in a participant file is ignored.~~ Fixed: the family name goes first. | the same | Done |
 | `src/client/templates/generate-jscc-zpl.ts` is an older copy of the badge that nothing uses. | | Delete in milestone 2 |
 
 ## Phase 2: Real printers at home

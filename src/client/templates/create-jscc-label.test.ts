@@ -64,15 +64,24 @@ describe('badge from a participant file (bulk print)', () => {
         expect(createJSCCLabel(createLabelDataFromParticipant(p))).toContain('^FDJörg^FS');
     });
 
-    // Known issue, pinned: placeFamilyNameFirst is ignored, and a file with no
-    // company prints the word "undefined" on the badge.
-    test('ignores placeFamilyNameFirst (today)', () => {
+    test('puts the family name first when asked', () => {
         const p = participant({realName: {givenName: 'Jörg', familyName: 'Müßtermann', placeFamilyNameFirst: true, hideFamilyNameOnWebsite: false}});
-        expect(createJSCCLabel(createLabelDataFromParticipant(p))).toContain('^FDJörg Müßtermann^FS');
+        expect(createJSCCLabel(createLabelDataFromParticipant(p))).toContain('^FDMüßtermann Jörg^FS');
     });
 
-    test('prints "undefined" when the company is missing (today)', () => {
-        const p = participant({company: undefined as unknown as string});
-        expect(createJSCCLabel(createLabelDataFromParticipant(p))).toContain('^FDundefined^FS');
+    test('hiding the family name wins over placing it first', () => {
+        const p = participant({realName: {givenName: 'Jörg', familyName: 'Müßtermann', placeFamilyNameFirst: true, hideFamilyNameOnWebsite: true}});
+        expect(createJSCCLabel(createLabelDataFromParticipant(p))).toContain('^FDJörg^FS');
+    });
+
+    test('a missing company gives the same badge as an empty one', () => {
+        const zpl = createJSCCLabel(createLabelDataFromParticipant(participant({company: undefined})));
+        expect(zpl).not.toContain('undefined');
+        expect(zpl).toContain('^FO50,225^FD^FS');
+    });
+
+    test('missing tags give a badge with no tags instead of an error', () => {
+        const zpl = createJSCCLabel(createLabelDataFromParticipant(participant({tags: undefined})));
+        expect(zpl).toContain('^FB1100,4,0,L,0\n^FD^FS');
     });
 });
