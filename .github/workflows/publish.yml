@@ -3,10 +3,16 @@ on:
   push:
     branches:
       - main
+  # "Run workflow" button in the Actions tab, to retry a failed deploy
+  # without pushing. A re-run of a failed run can fail with "Multiple
+  # artifacts named github-pages"; a new run doesn't.
+  workflow_dispatch:
 
 jobs:
   build:
     name: Deploy Update
+    # Only main is ever deployed, even when started by hand from another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     permissions:
