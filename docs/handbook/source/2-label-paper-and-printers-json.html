@@ -1,124 +1,123 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#5B21B6}a:hover{color:#3B0F80}
-.sizes{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #CFC9DA;border-radius:10px}
-.sizes tbody tr:last-child td,.sizes tbody tr:last-child th{border-bottom:none}
+a{color:#1779BA}a:hover{color:#105A8C}
+.sizes{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #C8CBCF;border-radius: 0}
+.sizes tbody tr:nth-child(even)>*{background:#F1F1F1}
 </style>
 </head><body style="margin:0">
 
-<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 48px; background: #FFFFFF; font-family: Inter, sans-serif; color: #17151C; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 48px; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #0A0A0A; display: flex; flex-direction: column; gap: 14px">
   <div style="display: flex; flex-direction: column; gap: 8px">
-    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #5B21B6; letter-spacing: 0.06em; text-transform: uppercase">
-      <span>JSCC label printer · Handbook</span><span style="color: #56506A">2 of 3</span>
+    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1779BA; letter-spacing: 0.06em; text-transform: uppercase">
+      <span>JSCC label printer · Handbook</span><span style="color: #4D5561">2 of 3</span>
     </div>
-    <h1 style="margin: 0; font: 700 30px/1.15 'Space Grotesk', sans-serif">The roll you load goes in printers.json</h1>
-    <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #3A3546">The app can't see what paper is in a printer. You tell it, once per printer, as <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px">media</code> in dots.</p>
+    <h1 style="margin: 0; font: 400 30px/1.15 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif">The roll you load goes in printers.json</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #2E333B">The app can't see what paper is in a printer. You tell it, once per printer, as <code style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 13px">media</code> in dots.</p>
   </div>
 
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-    <div style="background: #F6F4FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font: 700 13px 'Space Grotesk', sans-serif; color: #5B21B6">1 · Measure</span>
+    <div style="background: #EDEEF0; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #1779BA">1 · Measure</span>
       <span style="font-size: 13px; line-height: 1.4">One label, not the backing paper: width across the roll × height.</span>
     </div>
-    <div style="background: #F6F4FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font: 700 13px 'Space Grotesk', sans-serif; color: #5B21B6">2 · Convert (300 dpi)</span>
+    <div style="background: #EDEEF0; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #1779BA">2 · Convert (300 dpi)</span>
       <span style="font-size: 13px; line-height: 1.4"><b>inches × 300</b> or <b>mm × 11.81</b>, rounded. 4 in → 1200 dots.</span>
     </div>
-    <div style="background: #F6F4FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font: 700 13px 'Space Grotesk', sans-serif; color: #5B21B6">3 · Write it down</span>
-      <span style="font-size: 13px; line-height: 1.4"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">widthDots</span> and <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">heightDots</span> in that printer's entry.</span>
+    <div style="background: #EDEEF0; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #1779BA">3 · Write it down</span>
+      <span style="font-size: 13px; line-height: 1.4"><span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">widthDots</span> and <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">heightDots</span> in that printer's entry.</span>
     </div>
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 8px">
-    <h2 style="margin: 0; font: 700 18px 'Space Grotesk', sans-serif">Common rolls at 300 dpi</h2>
+    <h2 style="margin: 0; font: 400 18px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif">Common rolls at 300 dpi</h2>
     <table class="sizes" style="width: 698px; font-size: 13px">
       <thead>
-        <tr style="background: #F6F4FA; text-align: left">
-          <th scope="col" style="width: 34%; padding: 8px 12px; border-bottom: 1px solid #CFC9DA; font-weight: 600">Used for</th>
-          <th scope="col" style="width: 34%; padding: 8px 12px; border-bottom: 1px solid #CFC9DA; font-weight: 600">Label size</th>
-          <th scope="col" style="width: 16%; padding: 8px 12px; border-bottom: 1px solid #CFC9DA; font-weight: 600; text-align: right">widthDots</th>
-          <th scope="col" style="width: 16%; padding: 8px 12px; border-bottom: 1px solid #CFC9DA; font-weight: 600; text-align: right">heightDots</th>
+        <tr style="background: #F8F8F8; text-align: left">
+          <th scope="col" style="width: 34%; padding: 8px 12px; border-bottom: 1px solid #C8CBCF; font-weight: 600">Used for</th>
+          <th scope="col" style="width: 34%; padding: 8px 12px; border-bottom: 1px solid #C8CBCF; font-weight: 600">Label size</th>
+          <th scope="col" style="width: 16%; padding: 8px 12px; border-bottom: 1px solid #C8CBCF; font-weight: 600; text-align: right">widthDots</th>
+          <th scope="col" style="width: 16%; padding: 8px 12px; border-bottom: 1px solid #C8CBCF; font-weight: 600; text-align: right">heightDots</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row" style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: left; font-weight: 600">JSCC badge (today)</th>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC">4 × 3 in · 102 × 76 mm</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">1200</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">900</td>
+          <th scope="row" style="padding: 6px 12px; text-align: left; font-weight: 600">JSCC badge (today)</th>
+          <td style="padding: 6px 12px">4 × 3 in · 102 × 76 mm</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">1200</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">900</td>
         </tr>
         <tr>
-          <th scope="row" style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: left; font-weight: 600">Sticker or photo</th>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC">4 × 6 in · 102 × 152 mm</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">1200</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">1800</td>
+          <th scope="row" style="padding: 6px 12px; text-align: left; font-weight: 600">Sticker or photo</th>
+          <td style="padding: 6px 12px">4 × 6 in · 102 × 152 mm</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">1200</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">1800</td>
         </tr>
         <tr>
-          <th scope="row" style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: left; font-weight: 600">Metric shipping label</th>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC">100 × 150 mm</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">1181</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">1772</td>
+          <th scope="row" style="padding: 6px 12px; text-align: left; font-weight: 600">Metric shipping label</th>
+          <td style="padding: 6px 12px">100 × 150 mm</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">1181</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">1772</td>
         </tr>
         <tr>
-          <th scope="row" style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: left; font-weight: 600">Short label</th>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC">4 × 2 in · 102 × 51 mm</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">1200</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">600</td>
+          <th scope="row" style="padding: 6px 12px; text-align: left; font-weight: 600">Short label</th>
+          <td style="padding: 6px 12px">4 × 2 in · 102 × 51 mm</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">1200</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">600</td>
         </tr>
         <tr>
-          <th scope="row" style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: left; font-weight: 600">Small tag</th>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC">2 × 1 in · 51 × 25 mm</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">600</td>
-          <td style="padding: 6px 12px; border-bottom: 1px solid #E4E0EC; text-align: right; font-family: 'JetBrains Mono', monospace">300</td>
+          <th scope="row" style="padding: 6px 12px; text-align: left; font-weight: 600">Small tag</th>
+          <td style="padding: 6px 12px">2 × 1 in · 51 × 25 mm</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">600</td>
+          <td style="padding: 6px 12px; text-align: right; font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace">300</td>
         </tr>
       </tbody>
     </table>
-    <p style="margin: 0; font-size: 12px; color: #56506A">The PC43t prints at most about 104 mm (1228 dots) wide. A 203 dpi printer uses inches × 203 instead.</p>
+    <p style="margin: 0; font-size: 12px; color: #4D5561">The PC43t prints at most about 104 mm (1228 dots) wide. A 203 dpi printer uses inches × 203 instead.</p>
   </div>
 
   <div style="display: flex; gap: 16px; align-items: stretch">
-    <div style="flex: 1 1 400px; min-width: 0; background: #17151C; color: #EDE9F5; border-radius: 12px; padding: 14px 16px; font: 400 12.5px/18px 'JetBrains Mono', monospace">
+    <div style="flex: 1 1 400px; min-width: 0; background: #404A58; color: #ECEDEF; border-radius: 0; padding: 14px 16px; font: 400 12.5px/18px Consolas, 'Liberation Mono', Menlo, Courier, monospace">
       <div>{ "printers": [</div>
       <div>&nbsp;&nbsp;{</div>
-      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"id": "left-desk",<span style="color: #C4B5FD; font-weight: 600">①</span></div>
-      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"label": "Left desk",<span style="color: #C4B5FD; font-weight: 600">①</span></div>
-      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"type": "tcp9100",<span style="color: #C4B5FD; font-weight: 600">②</span></div>
-      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"host": "192.168.1.50",<span style="color: #C4B5FD; font-weight: 600">②</span></div>
-      <div style="display: flex; justify-content: space-between; color: #FFFFFF; font-weight: 600">&nbsp;&nbsp;&nbsp;&nbsp;"media": {<span style="color: #C4B5FD">③</span></div>
+      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"id": "left-desk",<span style="color: #8CC1EA; font-weight: 600">①</span></div>
+      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"label": "Left desk",<span style="color: #8CC1EA; font-weight: 600">①</span></div>
+      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"type": "tcp9100",<span style="color: #8CC1EA; font-weight: 600">②</span></div>
+      <div style="display: flex; justify-content: space-between">&nbsp;&nbsp;&nbsp;&nbsp;"host": "192.168.1.50",<span style="color: #8CC1EA; font-weight: 600">②</span></div>
+      <div style="display: flex; justify-content: space-between; color: #FFFFFF; font-weight: 600">&nbsp;&nbsp;&nbsp;&nbsp;"media": {<span style="color: #8CC1EA">③</span></div>
       <div style="color: #FFFFFF; font-weight: 600">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"widthDots": 1200,</div>
       <div style="color: #FFFFFF; font-weight: 600">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"heightDots": 900,</div>
       <div style="color: #FFFFFF; font-weight: 600">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"dpi": 300</div>
       <div style="color: #FFFFFF; font-weight: 600">&nbsp;&nbsp;&nbsp;&nbsp;}</div>
       <div>&nbsp;&nbsp;},</div>
-      <div style="color: #A79FBE">&nbsp;&nbsp;{ ...Printer 2, same fields... }</div>
+      <div style="color: #B9C0C8">&nbsp;&nbsp;{ ...Printer 2, same fields... }</div>
       <div>] }</div>
     </div>
     <ol style="flex: 1 1 260px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.45">
-      <li><b style="color: #5B21B6">① id and label.</b> The names you see in Admin. Keep the id the same once you've picked it.</li>
-      <li><b style="color: #5B21B6">② type and host.</b> <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">tcp9100</span> plus the printer's fixed IP. For USB: <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">"type": "cups"</span> and a <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">queue</span> name.</li>
-      <li><b style="color: #5B21B6">③ media.</b> The roll in this printer, from the table. Leave it out and the printer takes jobs of any size.</li>
+      <li><b style="color: #1779BA">① id and label.</b> The names you see in Admin. Keep the id the same once you've picked it.</li>
+      <li><b style="color: #1779BA">② type and host.</b> <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">tcp9100</span> plus the printer's fixed IP. For USB: <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">"type": "cups"</span> and a <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">queue</span> name.</li>
+      <li><b style="color: #1779BA">③ media.</b> The roll in this printer, from the table. Leave it out and the printer takes jobs of any size.</li>
     </ol>
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 8px">
-    <h2 style="margin: 0; font: 700 18px 'Space Grotesk', sans-serif">How the queue uses it</h2>
+    <h2 style="margin: 0; font: 400 18px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif">How the queue uses it</h2>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-      <div style="border: 1px solid #CFC9DA; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px">
+      <div style="border: 1px solid #C8CBCF; border-radius: 0; padding: 12px 14px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px">
         <b>Same roll in both</b><span>Both 1200 × 900. Jobs alternate, so the line moves twice as fast.</span>
       </div>
-      <div style="border: 1px solid #CFC9DA; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px">
+      <div style="border: 1px solid #C8CBCF; border-radius: 0; padding: 12px 14px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px">
         <b>Different rolls</b><span>Printer 1 badges (1200 × 900), Printer 2 stickers (1200 × 1800). A sized job only goes to its match.</span>
       </div>
-      <div style="border: 1px solid #CFC9DA; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px">
+      <div style="border: 1px solid #C8CBCF; border-radius: 0; padding: 12px 14px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px">
         <b>No media set</b><span>That printer takes every job, whatever its size. Fine for one printer, risky for two.</span>
       </div>
     </div>
   </div>
 
-  <div style="background: #FEF3C7; color: #78350F; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.45">
+  <div style="background: #FFF3D9; color: #5C4200; border: 1px solid rgba(10,10,10,0.25); border-radius: 0; padding: 12px 14px; font-size: 13px; line-height: 1.45">
     <b>For now:</b> only QR label jobs say their size. Badges and stickers don't yet (roadmap milestone 2), so they can go to either printer. Until that lands, <b>load the same roll in both printers.</b>
   </div>
 </div>
