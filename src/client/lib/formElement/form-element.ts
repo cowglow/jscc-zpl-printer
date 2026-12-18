@@ -61,7 +61,7 @@ if (IS_DEMO) {
         .then(({printers}: {printers: string[]}) => {
             const saved = localStorage.getItem(PRINTER_STORAGE_KEY);
             if (adminPrinterSelect) {
-                const placeholder = '<option value="">Select a printer…</option>';
+                const placeholder = '<option value="">Any available printer</option>';
                 adminPrinterSelect.innerHTML = placeholder + printers.map(p => `<option value="${p}">${p}</option>`).join('');
             }
             if (printers.length) {
@@ -97,7 +97,7 @@ if (participantLabelsButton) {
             const response = await fetch('/participants', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({printerName, sourceDir: 'sourceDir'}),
+                body: JSON.stringify({printerName}),
             });
             if (response.ok) {
                 alert('✅ Participant labels sent to printer!');
@@ -106,7 +106,7 @@ if (participantLabelsButton) {
                 alert(`Error: ${error.error || 'Failed to print participants'}`);
             }
         } catch (err) {
-            console.error('❌ Network error:', err);
+            console.error('[Admin:participant-labels] Network error:', err);
             alert('Network error. Could not print participants.');
         } finally {
             hideLoading();
@@ -139,7 +139,7 @@ if (printQrButton) {
                 alert(`Error: ${error.error || 'Failed to print QR code'}`);
             }
         } catch (err) {
-            console.error('❌ Network error:', err);
+            console.error('[Admin:print-qr] Network error:', err);
             alert('Network error. Could not print QR code.');
         } finally {
             hideLoading();
@@ -152,11 +152,8 @@ if (testPrinterButton) {
     testPrinterButton.addEventListener('click', async (event) => {
         event.preventDefault();
         if (IS_DEMO) { alert(DEMO_MSG); return; }
-        const printerName = String(import.meta.env.VITE_PRINTER_NAME || '');
-        if (!printerName) {
-            alert('VITE_PRINTER_NAME is not set in .env');
-            return;
-        }
+        // The selected printer, or every printer when "Any available printer" is chosen.
+        const printerName = localStorage.getItem(PRINTER_STORAGE_KEY) || '';
         showLoading();
         try {
             const response = await fetch('/test-printer', {
@@ -167,7 +164,7 @@ if (testPrinterButton) {
             const result = await response.json();
             alert(result.message);
         } catch (err) {
-            console.error('❌ Network error:', err);
+            console.error('[Admin:test-printer] Network error:', err);
             alert('Network error. Could not reach server.');
         } finally {
             hideLoading();
@@ -221,7 +218,7 @@ if (formElement) {
                 }
             }
         } catch (err) {
-            console.error('❌ Network error:', err);
+            console.error('[Print:label-form] Network error:', err);
             alert('Network error. Could not send ZPL.');
         } finally {
             hideLoading();

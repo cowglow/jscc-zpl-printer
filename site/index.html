@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSCC ZPL Printer · Badge and sticker printing for events</title>
+<meta name="description" content="Print conference badges and stickers on Intermec PC43t label printers. Works offline, on its own network, with more than one printer.">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">JSCC ZPL Printer</a>
+    <nav aria-label="Main">
+      <a href="#how-it-works">How it works</a>
+      <a href="#get-started">Get started</a>
+      <a href="#docs">Docs</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/cowglow/jscc-zpl-printer">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Open source · Node.js + TypeScript</p>
+        <h1>Badge and sticker printing for events, on your own network</h1>
+        <p class="lede">Guests type their name on their phone and a badge comes out of the label printer. Built for JSCC, the JavaScript conference, on Intermec PC43t thermal printers. It needs no internet, and it can run more than one printer.</p>
+        <div class="actions">
+          <a class="button" href="#get-started">Get started</a>
+          <a class="button hollow" href="downloads/printer-setup-handbook.pdf">Printer handbook (PDF)</a>
+        </div>
+      </div>
+      <figure class="hero-label" aria-label="Example of a printed badge">
+        <div class="label-paper">
+          <span class="label-event">JSCC 2026</span>
+          <span class="label-name">Ada Lovelace</span>
+          <span class="label-company">Analytical Engines</span>
+          <span class="label-tags">HTML · CSS · JS</span>
+          <span class="label-tag">#JSCC26</span>
+        </div>
+        <figcaption>A badge as it comes out of the printer: 4 × 3 in, black on white.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Badges</h3>
+          <p>Guests fill in name, company and tags. The server turns it into ZPL and prints a badge at 300 dpi.</p>
+        </article>
+        <article class="card">
+          <h3>Stickers</h3>
+          <p>Upload a PNG, JPEG or GIF, scale and rotate it, and print it as a black-and-white sticker.</p>
+        </article>
+        <article class="card">
+          <h3>Label editor</h3>
+          <p>Move and edit the text blocks of a label on a canvas, then print. It will become the main tool for every label.</p>
+        </article>
+        <article class="card">
+          <h3>More than one printer</h3>
+          <p>One queue spreads jobs over every printer. Each printer knows which roll it holds, and a failed job moves to another printer.</p>
+        </article>
+        <article class="card">
+          <h3>Admin tools</h3>
+          <p>Print a badge for every participant, print a QR code that opens the app, and test each printer.</p>
+        </article>
+        <article class="card">
+          <h3>Works offline</h3>
+          <p>No web fonts, CDNs or cloud APIs. The venue internet failed at JSCC, so the whole setup runs on its own router.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="section-lede">Bring a travel router. It needs no internet. The server computer, the printers and guests' phones all join its network.</p>
+
+      <div class="diagram" role="img" aria-label="Guests' phones connect over Wi-Fi to a travel router. A Mac running the server and two PC43t printers connect to the router by cable.">
+        <div class="node phones"><b>Guests' phones</b><span>open the app over Wi-Fi</span></div>
+        <div class="link wifi"><span>Wi-Fi</span></div>
+        <div class="node router"><b>Travel router</b><span>no internet uplink</span></div>
+        <div class="link cable"><span>cable</span></div>
+        <div class="stack">
+          <div class="node server"><b>Mac running the server</b><span>Fastify, port 3000</span></div>
+          <div class="node printer"><b>PC43t · left desk</b><span>192.168.1.50 · port 9100</span></div>
+          <div class="node printer"><b>PC43t · right desk</b><span>192.168.1.51 · port 9100</span></div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li><b>A guest fills in the form</b> on their phone or at a kiosk.</li>
+        <li><b>The server builds the label</b> as ZPL, the printer's own language.</li>
+        <li><b>The queue picks a free printer</b> that holds the right roll and sends the job over the network (raw TCP, port 9100) or through a USB print queue.</li>
+        <li><b>The badge prints.</b> If a printer jams, the job goes back in the queue for another printer.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="get-started" class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Get started</h2>
+        <p>You need Node.js 22.6 or newer, at least one Intermec PC43t (300 dpi) and a label roll for each printer.</p>
+<pre><code>git clone https://github.com/cowglow/jscc-zpl-printer.git
+cd jscc-zpl-printer
+npm install
+cp printers.example.json printers.json
+npm run build
+npm run server</code></pre>
+        <p>Then open <code>http://localhost:3000</code>, or the server's IP address from a phone on the same network.</p>
+      </div>
+      <div>
+        <h3>Tell it about your printers</h3>
+        <p>Edit <code>printers.json</code>. Give each printer its fixed IP and the size of the roll it holds:</p>
+<pre><code>{
+  "printers": [{
+    "id": "left-desk",
+    "type": "tcp9100",
+    "host": "192.168.1.50",
+    "media": {
+      "widthDots": 1200,
+      "heightDots": 900,
+      "dpi": 300
+    }
+  }]
+}</code></pre>
+        <p class="note">At 300 dpi, a 4 × 3 in roll is 1200 × 900 dots. USB printers on a Mac use <code>"type": "cups"</code> instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <h2>Docs</h2>
+      <div class="docs">
+        <a class="doc" href="downloads/printer-setup-handbook.pdf">
+          <img src="images/handbook-1.png" alt="" width="794" height="1123" loading="lazy">
+          <span><b>Printer setup handbook</b>Three A4 pages for the event kit: the offline network, which roll goes in <code>printers.json</code>, and troubleshooting. PDF.</span>
+        </a>
+        <a class="doc" href="downloads/design-guide.pdf">
+          <img src="images/design-guide-1.png" alt="" width="794" height="1123" loading="lazy">
+          <span><b>Design guide</b>Foundation defaults in the printer's colors: tokens, contrast, type and components. PDF.</span>
+        </a>
+        <div class="doc-links">
+          <a href="https://github.com/cowglow/jscc-zpl-printer#readme"><b>README</b>Setup, drivers, network and environment variables.</a>
+          <a href="https://github.com/cowglow/jscc-zpl-printer/blob/main/ROADMAP.md"><b>Roadmap</b>The goal, the venue constraints and the milestones.</a>
+          <a href="https://github.com/cowglow/jscc-zpl-printer/blob/main/printers.example.json"><b>printers.example.json</b>A two-printer config to copy.</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="band">
+    <div class="wrap">
+      <h2>Where it's going</h2>
+      <p class="section-lede">One editor for any label or sticker, switches that admins turn on and off per event, and an API so other apps can print.</p>
+      <ol class="roadmap">
+        <li class="done"><span class="state">Done</span><b>Consolidate</b>Multi-printer work merged into the editor branch.</li>
+        <li><span class="state">Next</span><b>One label model</b>Text, image, QR and data fields, drawn and printed by one renderer.</li>
+        <li class="doing"><span class="state">Testing</span><b>Printer interface</b>Network and CUPS printers, roll matching. Being tested on two PC43t printers.</li>
+        <li><span class="state">Planned</span><b>Feature flags</b>Turn badges, stickers, the editor and connected apps on and off per event.</li>
+        <li><span class="state">Planned</span><b>Editor as the main tool</b>Badges and stickers become templates in the editor.</li>
+        <li><span class="state">Planned</span><b>Windows</b>The same app on a Windows machine, including USB printers.</li>
+        <li><span class="state">Planned</span><b>Connected apps</b>An API with keys, so a photo booth or another app can print.</li>
+        <li><span class="state">Planned</span><b>Event checklist</b>Packing and setup list for the router, cables, rolls and QR codes.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>JSCC ZPL Printer · made for JSCC</span>
+    <a href="https://github.com/cowglow/jscc-zpl-printer">Source on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>

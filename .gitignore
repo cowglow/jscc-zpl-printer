@@ -24,3 +24,13 @@ dist-ssr
 *.sw?
 participants/*
 .env
+
+printers.json
+
+# Local MCP server config (editor-specific)
+.mcp.json
+_site
+
+# Real participant registrations (personal data); only the README is tracked
+sourceDir/*
+!sourceDir/README.md

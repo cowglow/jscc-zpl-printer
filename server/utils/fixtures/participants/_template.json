@@ -1,0 +1,6 @@
+// Files starting with "_" are skipped by the loader.
+{
+	"realName": {"givenName": "Should", "familyName": "Not Load"},
+	"company": "Skipped",
+	"tags": []
+}

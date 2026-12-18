@@ -28,7 +28,8 @@ export async function generateQRLabelZPL(url: string, labelWidth: number, labelH
         }
     }
 
-    const res = rgbaToZ64(rgba, qrSize);
+    // zpl-image's types ask for a Buffer; wrap the same bytes without copying.
+    const res = rgbaToZ64(Buffer.from(rgba.buffer), qrSize);
     const qrX = Math.round((labelWidth - qrSize) / 2);
     console.info(`[qr] modules=${moduleCount} scale=${scale} qrSize=${qrSize}px label=${labelWidth}×${labelHeight}dots qrX=${qrX}`);
     const urlY = MARGIN + qrSize + 30;

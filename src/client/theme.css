@@ -1,0 +1,106 @@
+/*
+ * Design tokens and base styles.
+ * Style principle: Foundation for Sites defaults (type, spacing, radius 0,
+ * buttons, inputs, callouts), coloured with the greys of the Intermec PC43t.
+ * See docs/DESIGN.md. No web fonts: the app must work offline.
+ */
+
+:root {
+    /* Printer palette, sampled from the PC43t */
+    --color-charcoal: #404A58;  /* front cover: dark surfaces, primary text on light */
+    --color-slate:    #839098;  /* top deck: rules, disabled borders (not for text) */
+    --color-silver:   #C8CBCF;  /* side panel: borders, input outlines */
+    --color-mist:     #EDEEF0;  /* side panel, lighter: page and panel fills */
+    --color-paper:    #FEFEFE;  /* Foundation white: cards, inputs */
+
+    /* Accent: the printer's blue keys, darkened to Foundation's primary */
+    --color-primary:      #1779BA;  /* fills only: buttons, badges, strokes (white text 4.6:1) */
+    --color-primary-dark: #105A8C;  /* blue text and hover fills (6:1 or better on any light surface) */
+    --color-primary-tint: #E3EEF7;
+
+    /* Text */
+    --color-ink:   #0A0A0A;     /* Foundation black */
+    --color-muted: #4D5561;     /* secondary text, 7:1 on white */
+
+    /* Foundation status colours, with their callout fills */
+    --color-success: #1B6B3A;  --color-success-fill: #E1FAEA;
+    --color-warning: #5C4200;  --color-warning-fill: #FFF3D9;
+    --color-alert:   #A8321F;  --color-alert-fill:   #F7E4E1;
+
+    /* Type: Foundation stacks */
+    --font-sans: 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
+    --font-mono: Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+
+    /* Foundation scale: 16px base, 1.5 line height, normal-weight headings */
+    --text-base: 1rem;
+    --leading: 1.5;
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+
+    /* Foundation global radius is 0; only round things (spinners, badges) are round */
+    --radius: 0;
+
+    --overlay: rgba(10, 10, 10, 0.55);
+
+    /* Older names still used around the app */
+    --accent: var(--color-primary);
+    --text: var(--color-ink);
+    --label: var(--color-ink);
+    --muted: var(--color-muted);
+    --border: var(--color-silver);
+    --input-bg: var(--color-paper);
+    --disabled-bg: var(--color-mist);
+    --disabled-text: var(--color-slate);
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading);
+    color: var(--color-ink);
+    background: var(--color-mist);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: normal;
+    line-height: 1.4;
+    color: inherit;
+}
+
+code, kbd, pre, output {
+    font-family: var(--font-mono);
+}
+
+/* Blue text is always --color-primary-dark: plain --color-primary is only 4.0:1 on mist and tint */
+a {
+    color: var(--color-primary-dark);
+}
+
+a:hover,
+a:focus {
+    color: var(--color-charcoal);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Foundation .callout, usable anywhere */
+.callout {
+    padding: var(--space-2);
+    border: 1px solid rgba(10, 10, 10, 0.25);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+}
+.callout.success { background: var(--color-success-fill); color: var(--color-success); }
+.callout.warning { background: var(--color-warning-fill); color: var(--color-warning); }
+.callout.alert   { background: var(--color-alert-fill);   color: var(--color-alert); }

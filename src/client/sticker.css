@@ -1,0 +1,159 @@
+/* Sticker / on-demand image printer page. Tokens come from theme.css. */
+@import "./theme.css";
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-2) 3rem;
+    max-width: 30rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+body > a {
+    font-size: 0.875rem;
+    text-decoration: none;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+#dimensions label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+}
+
+#dimensions input {
+    width: 6rem;
+    padding: 0.5rem;
+    font: inherit;
+    border: 1px solid var(--color-silver);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.1);
+}
+
+#drop-zone {
+    min-height: 15rem;
+    padding: 2.5rem var(--space-3);
+    border: 2px dashed var(--color-slate);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+#drop-zone p {
+    margin: 0;
+}
+
+#drop-zone small {
+    color: var(--color-muted);
+}
+
+#drop-zone:hover,
+#drop-zone.drag-over {
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
+}
+
+#preview-wrap:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+#label-canvas {
+    display: block;
+    width: min(100%, 16rem);
+    margin: 0 auto;
+    background: var(--color-paper);
+    border: 1px solid var(--color-silver);
+}
+
+#preview-wrap > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+#preview-wrap label {
+    font-size: 0.875rem;
+}
+
+#preview-wrap output {
+    color: var(--color-muted);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-primary);
+}
+
+/* Foundation .button */
+button {
+    padding: 0.85em 1em;
+    font: inherit;
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-paper);
+    cursor: pointer;
+    transition: background-color 0.25s ease-out;
+}
+
+button:hover,
+button:focus-visible {
+    background: var(--color-primary-dark);
+}
+
+/* Foundation .button.hollow for secondary actions */
+#browse-btn,
+#rotate-btn,
+#change-btn {
+    background: transparent;
+    color: var(--color-primary-dark);
+    border-color: var(--color-primary);
+}
+
+#browse-btn:hover,
+#rotate-btn:hover,
+#change-btn:hover {
+    background: var(--color-primary-tint);
+    color: var(--color-primary-dark);
+}
+
+#print-btn {
+    font-size: 1.25rem;
+    padding: 1rem;
+}
+
+#print-btn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+#status {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}

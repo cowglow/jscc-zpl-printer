@@ -1,0 +1,2 @@
+# Golden files must match the generated ZPL byte for byte on every OS
+test/golden/** text eol=lf

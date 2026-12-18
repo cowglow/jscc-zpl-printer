@@ -1,16 +1,4 @@
-:root {
-    --jscc-color: #b06bff;
-    --accent: var(--jscc-color);
-    --text: #222;
-    --label: #3e3e3e;
-    --muted: #555;
-    --border: #bdbdbd;
-    --input-bg: #fafafa;
-    --disabled-bg: #eee;
-    --disabled-text: #aaa;
-    --overlay: rgba(0, 0, 0, 0.55);
-}
-
+@import "./theme.css";
 html {
     height: 100%;
 }
@@ -26,7 +14,6 @@ body {
     max-width: 800px;
     width: 100%;
     box-sizing: border-box;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 form > div {
@@ -34,8 +21,8 @@ form > div {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: #fff;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    background: var(--color-paper);
+    border: 1px solid var(--color-silver);
     margin: 0 auto;
     max-width: 600px;
     width: 100%;
@@ -52,11 +39,10 @@ h1 {
     line-height: 1.1;
     white-space: preserve-breaks;
     width: 100%;
-    text-transform: uppercase;
 }
 
 div {
-    border: thin solid black;
+    border: 1px solid var(--color-silver);
     display: flex;
     flex-direction: column;
     padding: 1rem;
@@ -69,31 +55,33 @@ div div {
 }
 
 label {
-    font-size: 1rem;
-    color: var(--label);
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--color-ink);
+    font-weight: normal;
 }
 
 input,
 select,
 textarea {
-    padding: 1em 0.75em;
-    border: thin solid var(--border);
-    border-radius: 0.5em;
-    background: var(--input-bg);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    padding: 0.75rem 0.5rem;
+    font: inherit;
+    border: 1px solid var(--color-silver);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.1);
+    transition: border-color 0.25s, box-shadow 0.5s;
     outline: none;
-    margin-bottom: 1.5rem;
-    color: var(--text);
+    margin-bottom: var(--space-2);
+    color: var(--color-ink);
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
-    background: #fff;
+    border-color: var(--color-charcoal);
+    box-shadow: 0 0 5px var(--color-silver);
+    background: var(--color-paper);
 }
 
 input:disabled,
@@ -105,22 +93,36 @@ select:disabled {
 
 div:has(input[type="text"]:not(:placeholder-shown)) > label,
 div:has(textarea:not(:placeholder-shown)) > label {
-    color: var(--accent);
+    color: var(--color-primary-dark);
 }
 
+/* Foundation .button, large for a kiosk */
 button {
     cursor: pointer;
     width: 100%;
-    padding: 0.8em 0;
-    font-size: 1.5em;
-    font-weight: 700;
-    border-radius: 0.5em;
-    background: var(--accent);
+    padding: 0.85em 1em;
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-paper);
+    transition: background-color 0.25s ease-out;
+}
+
+button:hover,
+button:focus-visible {
+    background: var(--color-primary-dark);
 }
 
 button:active {
-    background: black;
-    color: white;
+    background: var(--color-charcoal);
+}
+
+button:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
 }
 
 @media (min-width: 600px) {
@@ -138,26 +140,25 @@ button:active {
 }
 
 details {
-    font-size: 0.85rem;
-    color: var(--muted);
+    font-size: 0.875rem;
+    color: var(--color-muted);
 }
 
 summary {
     cursor: pointer;
-    color: var(--accent);
-    font-weight: 500;
+    color: var(--color-primary-dark);
 }
 
 #dev-banner {
     position: fixed;
     bottom: 1.5rem;
     left: 1.5rem;
-    background: #1a1a1a;
-    color: #f0c040;
+    background: var(--color-charcoal);
+    color: var(--color-paper);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: bold;
     padding: 0.4rem 0.85rem;
-    border-radius: 2rem;
+    border-radius: var(--radius);
     z-index: 100;
     pointer-events: none;
 }
@@ -167,8 +168,8 @@ summary {
     top: 0;
     left: 0;
     right: 0;
-    background: #b91c1c;
-    color: #fff;
+    background: var(--color-alert);
+    color: var(--color-paper);
     font-size: 0.8rem;
     font-weight: 700;
     padding: 0.5rem 1rem;
@@ -188,14 +189,14 @@ summary {
     width: auto;
     padding: 0.75rem 1.25rem;
     font-size: 1rem;
-    border-radius: 2rem;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    background: var(--color-charcoal);
+    border-radius: var(--radius);
     z-index: 100;
 }
 
 #admin-dialog {
-    border: none;
-    border-radius: 1rem;
+    border: 1px solid var(--color-silver);
+    border-radius: var(--radius);
     width: min(100%, 420px);
     margin: auto;
 }
@@ -219,7 +220,7 @@ summary {
 
 #admin-dialog hr {
     border: none;
-    border-top: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-top: 1px solid var(--color-silver);
     margin: 0.25rem 0;
 }
 
@@ -245,7 +246,7 @@ summary {
     width: 3.5rem;
     height: 3.5rem;
     border: 5px solid rgba(255, 255, 255, 0.25);
-    border-top-color: var(--accent);
+    border-top-color: var(--color-primary);
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
 }
