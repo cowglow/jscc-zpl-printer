@@ -12,17 +12,29 @@ An open-source project for printing JSCC (JavaScript Conference) badges using ZP
 
 ---
 
+## Printer setup handbook
+
+A three-page guide to the setup at an event: the offline network, how the label roll you load maps to `printers.json`, preparing each PC43t, and troubleshooting.
+
+**[Download the handbook as PDF](docs/handbook/printer-setup-handbook.pdf)** (A4, print it for the event kit). Its sources and how to re-render it are in [`docs/handbook/source`](docs/handbook/source/README.md).
+
+![Printer setup at a glance](docs/handbook/1-setup-at-a-glance.png)
+
+![The roll you load goes in printers.json](docs/handbook/2-label-paper-and-printers-json.png)
+
+![Each PC43t, roll changes and fixes](docs/handbook/3-printer-prep-and-troubleshooting.png)
+
+---
+
 ## Hardware Setup
 
 You need:
-- A Mac mini (or any macOS machine) as the server
-- An Intermec PC43t (300 dpi) label printer
-- A USB cable connecting the printer to the Mac mini
-- The Mac mini connected to the conference WiFi/LAN so participants can reach it
+- A Mac mini or other Mac as the server (Windows is on the roadmap)
+- One or more Intermec PC43t (300 dpi) label printers
+- A travel router, with an Ethernet cable for each network printer, or USB cables and a powered hub for USB printers
+- A label roll for every printer
 
-```
-[Participants on WiFi] --> [Mac mini via LAN] --> [Printer via USB]
-```
+The full setup is in the [handbook](#printer-setup-handbook) above. The USB driver steps below are only needed for USB printers.
 
 ---
 
