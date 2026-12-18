@@ -12,7 +12,7 @@ Status as of 2026-12-18, branch `main` (PRs #12, #13 and #14 merged).
 | Badge, sticker, editor pages | Work in the browser. No automated tests. |
 | ZPL generation | Badge, QR and image-to-ZPL code. Badge and QR output pinned by golden files; image-to-ZPL not tested yet. |
 | API routes | 10 API routes (plus 3 page routes) in `server.ts`, handlers in `server/api/`. No tests. |
-| Tests | 40 tests: `printQueue`, `printers`, `load-participants`, badge and QR golden files, pages and static files. |
+| Tests | 50 tests, including fake network printers: `printQueue`, `printers`, `load-participants`, badge and QR golden files, pages and static files. |
 | Type checking | `npm run typecheck` checks the client and the server. |
 | CI | Every pull request: type check, tests and build on Linux; tests on macOS and Windows; the server starts with production packages only. |
 | Docs | README, handbook, design guide and roadmap are current. `ARCHITECTURE.md` and `CHANGELOG.md` are out of date. |
@@ -53,8 +53,8 @@ Cover today's behaviour before we change it in milestone 2.
 | 1.3 | Image to ZPL (`pngToZpl`) | Small fixture images: all black, all white, a checkerboard; check `^GFA` size and bytes. Rotation and scale. |
 | 1.4 | API routes | `fastify.inject()` with the queue using fake printers: `/print`, `/print-qr`, `/printers`, `/status`, `/jobs/:id`, `/test-printer`, `/server-info`, jam and recover. Check status codes and bodies, including bad input (empty name, huge body, wrong types). |
 | 1.5 | Config loading | `loadPrinters` with a file, with `PRINTER_HOSTS`, with neither (CUPS detect mocked), and with broken JSON. |
-| 1.6 | Queue under load | 200 jobs over 2 fake printers: every job prints exactly once, order is kept per printer, a printer that dies mid-run hands its jobs to the other. |
-| 1.7 | Fake printer behaviours | Refuses connection, accepts then hangs (timeout), closes early, slow reader. Each gives a clear error and a retry. |
+| 1.6 | Queue under load ✅ | 200 jobs over 2 fake printers: every job prints exactly once, and a printer that refuses or hangs hands its jobs to the other (`server/printers/fake-printer.test.ts`). Order per printer is not checked yet. |
+| 1.7 | Fake printer behaviours ✅ | Refuses connection, accepts then hangs (timeout), closes early, slow reader, talks back (`server/printers/fake-printer.ts`). Each gives a clear error and a retry. |
 | 1.8 | Client logic | Vitest with `happy-dom` for the editor state and the form: what gets posted for a given input. Rendering stays a manual check. |
 
 Target: every file in `server/` has a test file, and the badge output is pinned by golden files.
@@ -69,6 +69,10 @@ Pinned as they are today, so each fix shows up as a reviewed change to a test or
 | ~~A participant file with no `company` prints the word "undefined".~~ Fixed: it prints a blank line. A file with no `tags` no longer fails. | `createLabelDataFromParticipant` in `server/utils/helper.ts` | Done |
 | ~~`placeFamilyNameFirst` in a participant file is ignored.~~ Fixed: the family name goes first. | the same | Done |
 | `src/client/templates/generate-jscc-zpl.ts` is an older copy of the badge that nothing uses. | | Delete in milestone 2 |
+| ~~A printer dropping the connection mid-job counted as printed.~~ Fixed: the error from `end()` was ignored. | `tcp9100-printer.ts` | Done |
+| ~~The socket was closed right after writing, which resets the connection if the printer sent anything back and can cut off the end of a job.~~ Fixed: replies are read and the printer gets 5 s to hang up. | `tcp9100-printer.ts` | Done |
+| A small job to a printer that accepts but never reads (stalled, maybe lid open) is marked done. **On a Windows server this happens for large jobs too**, and a dropped connection isn't noticed either: Windows takes the whole job without the printer reading it (seen in CI). | `tcp9100-printer.ts`, queue | Printer session 3 decides: a status check with `~HS`, or a staff check. Session 5 re-checks it on Windows. |
+| The badge logo (`^XG LOGO.GRF`) must already be stored on each printer; nothing uploads it. | `create-jscc-label.ts` | Check before session 1 |
 
 ## Phase 2: Real printers at home
 
@@ -137,7 +141,7 @@ Pass: every badge prints once, nothing needs the internet, and setup takes under
 
 1. ~~Phase 0 in one pull request.~~ Done.
 2. ~~Golden files for the badge label (1.1).~~ Done, with the QR golden file (1.2).
-3. Fake printer behaviours (1.7), so each hardware surprise can become a test straight away.
+3. ~~Fake printer behaviours (1.7).~~ Done, with a dry run of sessions 1 and 2 against fake printers.
 4. Printer sessions 1–3 on the two home printers (network), then session 4 (USB). See the [printer hookup roadmap](printer-hookup.md). Then mark milestone 3 done in the roadmap.
 5. API tests with `fastify.inject()` (1.4).
 6. Start milestone 2 (one label model) with the golden files as the safety net.

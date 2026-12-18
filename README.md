@@ -238,7 +238,7 @@ npm run typecheck    # client and server
 npm test             # Vitest
 ```
 
-Golden files in `test/golden/` hold the exact ZPL a label should produce. If you change a label on purpose, run `UPDATE_GOLDEN=1 npm test` and review the diff. How we build and test is in the [engineering and test plan](docs/engineering-plan.md). When and how we test on real printers is in the [printer hookup roadmap](docs/printer-hookup.md).
+Golden files in `test/golden/` hold the exact ZPL a label should produce. If you change a label on purpose, run `UPDATE_GOLDEN=1 npm test` and review the diff. How we build and test is in the [engineering and test plan](docs/engineering-plan.md). When and how we test on real printers is in the [printer hookup roadmap](docs/printer-hookup.md). Where the work stands right now is in [docs/progress.md](docs/progress.md).
 
 A banner is shown in the UI when running in dev mode — print actions are simulated and no actual print job is sent.
 

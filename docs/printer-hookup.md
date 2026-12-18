@@ -2,7 +2,7 @@
 
 When we need the real printers, what to have ready first, and what each session must prove. The test IDs (H1–H11) come from Phase 2 of the [engineering and test plan](engineering-plan.md). Results go in the [hardware test log](hardware-test-log.md).
 
-Status as of 2026-12-18: the printer code (`tcp9100`, `cups`, `printers.json`, a queue that matches jobs to rolls) has passed tests against fake printers only. No real printer has printed a job from the multi-printer code yet.
+Status as of 2026-12-18: the printer code (`tcp9100`, `cups`, `printers.json`, a queue that matches jobs to rolls) has passed tests and a dry run against fake printers only. No real printer has printed a job from the multi-printer code yet. **Ready for session 1** once the two open items below (printer IPs, logo) are checked.
 
 ## When the printers come out
 
@@ -19,12 +19,34 @@ Everything else (labels, API, queue logic, flags) is built and tested against fa
 
 ## Before the first session (no printer needed)
 
-These make a hardware session count: each surprise turns into a test the same day.
+These make a hardware session count: each surprise turns into a test the same day. Progress is tracked in [progress.md](progress.md).
 
-1. **Badge golden files (plan 1.1).** We need the expected ZPL for each badge case so a print can be checked against a known file.
-2. **Fake printer behaviours (plan 1.7).** Refuses the connection, accepts and then hangs, closes early, reads slowly. When a real printer does something new, we add it here.
-3. **Test badges ready.** The made-up participants in `server/utils/fixtures/participants/` (including `Jörg Müßtermann` for non-ASCII), copied into a local `sourceDir/` for bulk runs.
-4. **`printers.json` drafted** from `printers.example.json`, with the IPs you plan to reserve on the router.
+1. ✅ **Badge golden files (plan 1.1).** We need the expected ZPL for each badge case so a print can be checked against a known file.
+2. ✅ **Fake printer behaviours (plan 1.7).** Refuses the connection, accepts and then hangs, closes early, reads slowly, talks back (`server/printers/fake-printer.ts`). When a real printer does something new, we add it there.
+3. ✅ **Test badges ready.** `npm run test-participants -- 100` writes 100 made-up participants (umlauts, ß, accents, long names, hidden and family-first names, no company) to `test-participants/`, which is git-ignored.
+4. ✅ **Dry run without hardware.** Sessions 1 and 2 have been run against fake printers (see [Printer day commands](#printer-day-commands)): 100 badges over two printers, each printed exactly once.
+5. ⬜ **`printers.json` drafted** from `printers.example.json`, with the IPs you reserve on the router. Needs the printers' IPs.
+6. ⬜ **The logo is on each printer.** The badge prints the logo with `^XG LOGO.GRF`, which only works if `LOGO.GRF` is already stored on the printer. Nothing in this repo uploads it. If a test badge has no logo, this is why.
+
+## Printer day commands
+
+Use Node 26 (`fnm use` in the repo folder). Build once with `npm run build`.
+
+| What | Command |
+|---|---|
+| Ask a printer for its model, firmware and status (read-only) | `npm run printer-probe -- 192.168.1.50` |
+| Make made-up participants for bulk print | `npm run test-participants -- 50` |
+| Start the server against the printers in `printers.json`, with the test participants | `PARTICIPANTS_DIR=test-participants npm run server` |
+| Same, without a `printers.json` | `PRINTER_HOSTS=192.168.1.50,192.168.1.51 PARTICIPANTS_DIR=test-participants npm run server` |
+| Check every printer can be reached | `curl -X POST -H 'content-type: application/json' -d '{}' localhost:3000/test-printer` (the admin button for this is hidden for now) |
+| Bulk print all test participants | Admin (open the app with `?admin`) → **Print All Participants**, or `curl -X POST -H 'content-type: application/json' -d '{}' localhost:3000/participants` |
+| Watch the printers and the queue | Admin → **Printers** list (refreshes every 2 s), or `curl localhost:3000/status` |
+| Rehearse without printers | `npm run fake-printers` in one terminal (jobs are saved to `fake-printer-output/`), then the server with `PRINTER_HOSTS=127.0.0.1:9101,127.0.0.1:9102` |
+| Rehearse a stuck printer | `npm run fake-printers -- ok hang` |
+
+On Windows, set the variables first (`$env:PARTICIPANTS_DIR="test-participants"` in PowerShell), then run `npm run server`.
+
+A printer that goes down (after a failed send, or a cable pulled in H4) shows **Down** in the admin's Printers list and stays down until you press **Recover** next to it (or `curl -X POST localhost:3000/printers/<id>/recover`). It does not come back on its own. If it's still unreachable, the next job sends it straight back to Down.
 
 ## Kit
 
@@ -40,7 +62,7 @@ These make a hardware session count: each surprise turns into a test the same da
 **Proves:** the basic path works end to end.
 
 1. Do the setup check from the plan: ZPL language (ZSim), fixed IP through a DHCP reservation, `nc -vz <ip> 9100` succeeds, media calibrated, configuration label printed and kept.
-2. **Test Printer Connection** in Admin Actions shows the printer as reachable.
+2. `npm run printer-probe -- <ip>` answers, and the `test-printer` check in [Printer day commands](#printer-day-commands) reports the printer as reachable. Paste the probe output into the log.
 3. Run **H1** (one badge), **H9** (non-ASCII names) and **H2** (50 badges). Note the seconds per badge.
 
 **Done when:** H1, H2 and H9 pass and are in the log.
@@ -60,10 +82,10 @@ These make a hardware session count: each surprise turns into a test the same da
 
 **Proves:** a job is never lost without anyone noticing. This is the biggest open risk.
 
-Today a job counts as printed once its bytes have been sent, and **Test Printer Connection** only checks that port 9100 accepts a connection. If a printer with its lid open, or out of paper, still accepts the connection, the job is lost silently.
+Today a job counts as printed once its bytes have been sent, and **Test Printer Connection** only checks that port 9100 accepts a connection. If a printer with its lid open, or out of paper, still accepts the connection, the job is lost silently. The dry run showed this with a fake printer that accepts but never reads: the server marked all 10 of its badges done (`npm run fake-printers -- ok hang` repeats it).
 
 1. Run **H5**: open the lid, then run out of paper, each in the middle of a run. Write down exactly what happens: does the connection open? Is the job held and printed after you close the lid, or lost?
-2. In each state (ready, lid open, paper out, printing), send `~HS` and save the reply: `printf '~HS' | nc -w 2 <ip> 9100`. If the printer answers, these replies are what a real `status()` needs and what the fake printer should copy.
+2. In each state (ready, lid open, paper out, printing), run `npm run printer-probe -- <ip>` and paste the output into the log. It sends `~HI` and `~HS` and shows the raw replies. If the printer answers, these replies are what a real status check needs and what the fake printer should copy.
 3. Run **H8** (a large sticker PNG): no timeout. Note how long it takes to send and to print.
 4. Run **H10** (restart the server with jobs queued) and decide whether losing in-memory jobs is acceptable for the event.
 
@@ -83,7 +105,8 @@ Today a job counts as printed once its bytes have been sent, and **Test Printer 
 
 1. Install Node with fnm, build, and run the server on Windows 11. Allow it through the firewall.
 2. Run **H11**: H1–H4 with the server on Windows and the printers on the network.
-3. Once the `windows-spooler` adapter exists: repeat session 4 on Windows, including renaming the "(Copy 1)" queue.
+3. Repeat H5 (lid open, paper out) from Windows. Windows accepts a whole job even when the printer isn't reading, so without a status check a stalled printer looks fine there (see the plan's known issues).
+4. Once the `windows-spooler` adapter exists: repeat session 4 on Windows, including renaming the "(Copy 1)" queue.
 
 ## Later checkpoints
 

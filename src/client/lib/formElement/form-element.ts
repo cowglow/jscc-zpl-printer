@@ -1,5 +1,6 @@
 import {createJSCCLabel} from "../../templates/create-jscc-label.ts";
 import {PRINTER_STORAGE_KEY} from "../../../shared/constants.ts";
+import {startPrinterStatus} from "../admin-printer-status.ts";
 
 const overlay = document.querySelector<HTMLDivElement>('#loading-overlay')!;
 const showLoading = () => { overlay.classList.add('visible'); document.body.setAttribute('aria-busy', 'true'); };
@@ -76,6 +77,13 @@ if (IS_DEMO) {
 }
 
 const adminDialog = document.querySelector<HTMLDialogElement>('#admin-dialog');
+const adminPrinterList = document.querySelector<HTMLUListElement>('#admin-printer-list');
+const adminPrinterSummary = document.querySelector<HTMLElement>('#admin-printer-summary');
+if (adminDialog && adminPrinterList && adminPrinterSummary && !IS_DEMO) {
+    startPrinterStatus(adminDialog, adminPrinterList, adminPrinterSummary);
+} else {
+    document.querySelector<HTMLElement>('#admin-printer-status')?.setAttribute('hidden', '');
+}
 document.querySelector('#open-admin')?.addEventListener('click', () => adminDialog?.showModal());
 document.querySelector('#close-admin')?.addEventListener('click', () => adminDialog?.close());
 adminDialog?.addEventListener('click', (event) => {

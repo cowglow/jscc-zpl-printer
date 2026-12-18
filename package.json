@@ -13,7 +13,10 @@
     "preview": "vite preview",
     "server": "node server.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json",
+    "fake-printers": "node scripts/fake-printers.ts",
+    "test-participants": "node scripts/make-test-participants.ts",
+    "printer-probe": "node scripts/printer-probe.ts"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
