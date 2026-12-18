@@ -71,7 +71,7 @@ Pinned as they are today, so each fix shows up as a reviewed change to a test or
 | `src/client/templates/generate-jscc-zpl.ts` is an older copy of the badge that nothing uses. | | Delete in milestone 2 |
 | ~~A printer dropping the connection mid-job counted as printed.~~ Fixed: the error from `end()` was ignored. | `tcp9100-printer.ts` | Done |
 | ~~The socket was closed right after writing, which resets the connection if the printer sent anything back and can cut off the end of a job.~~ Fixed: replies are read and the printer gets 5 s to hang up. | `tcp9100-printer.ts` | Done |
-| A small job to a printer that accepts but never reads (stalled, maybe lid open) is marked done. | `tcp9100-printer.ts`, queue | Printer session 3 decides: a status check with `~HS`, or a staff check |
+| A small job to a printer that accepts but never reads (stalled, maybe lid open) is marked done. **On a Windows server this happens for large jobs too**, and a dropped connection isn't noticed either: Windows takes the whole job without the printer reading it (seen in CI). | `tcp9100-printer.ts`, queue | Printer session 3 decides: a status check with `~HS`, or a staff check. Session 5 re-checks it on Windows. |
 | The badge logo (`^XG LOGO.GRF`) must already be stored on each printer; nothing uploads it. | `create-jscc-label.ts` | Check before session 1 |
 
 ## Phase 2: Real printers at home

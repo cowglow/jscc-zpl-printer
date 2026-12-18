@@ -30,7 +30,7 @@ Branch `printer-readiness`, one PR.
 - **Two bugs found and fixed** in the network printer code (`tcp9100-printer.ts`):
   - A printer dropping the connection partway through a job counted as **printed**.
   - The connection was closed right after writing. If the printer had sent anything back, this resets the connection and can cut off the end of a job. Now the printer's replies are read, and it gets 5 s to hang up.
-- **A risk confirmed, not yet fixed:** a printer that accepts a job but never reads it (stalled, maybe lid open) has that job marked **done**. In a dry run, 10 of 20 badges went to such a printer and the server reported all 20 printed. Fixing this needs to know how a real PC43t reports its state, so printer session 3 decides.
+- **A risk confirmed, not yet fixed:** a printer that accepts a job but never reads it (stalled, maybe lid open) has that job marked **done**. In a dry run, 10 of 20 badges went to such a printer and the server reported all 20 printed. On a Windows server it's worse: Windows takes even a large job without the printer reading it, so a stalled or disconnected printer always looks fine (CI showed this). Fixing this needs to know how a real PC43t reports its state, so printer session 3 decides, and session 5 re-checks it on Windows.
 - **Printer day helpers:**
   - `npm run printer-probe -- <ip>`: asks the printer for model, firmware and status (`~HI`, `~HS`), and shows the raw replies. Read-only.
   - `npm run test-participants -- <n>`: made-up participants for bulk print, with umlauts, ß, accents, long names, hidden and family-first names, and no company.

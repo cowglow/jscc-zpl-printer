@@ -105,7 +105,8 @@ Today a job counts as printed once its bytes have been sent, and **Test Printer 
 
 1. Install Node with fnm, build, and run the server on Windows 11. Allow it through the firewall.
 2. Run **H11**: H1–H4 with the server on Windows and the printers on the network.
-3. Once the `windows-spooler` adapter exists: repeat session 4 on Windows, including renaming the "(Copy 1)" queue.
+3. Repeat H5 (lid open, paper out) from Windows. Windows accepts a whole job even when the printer isn't reading, so without a status check a stalled printer looks fine there (see the plan's known issues).
+4. Once the `windows-spooler` adapter exists: repeat session 4 on Windows, including renaming the "(Copy 1)" queue.
 
 ## Later checkpoints
 
