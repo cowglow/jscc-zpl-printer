@@ -2,7 +2,7 @@
 
 How we get from today's branch to something we trust at the next event. [ROADMAP.md](../ROADMAP.md) says *what* we build and why. This document says *how* we build and test it, and what "done" means for each step.
 
-Status as of 2026-12-18, branch `editor-and-architecture-change`.
+Status as of 2026-12-18, branch `main` (PRs #12, #13 and #14 merged).
 
 ## Where we are
 
@@ -27,7 +27,7 @@ Status as of 2026-12-18, branch `editor-and-architecture-change`.
 
 ## Phase 0: Foundations ✅
 
-These unblock everything else. Done on branch `phase-0-foundations`.
+These unblock everything else. Done in PRs #13 and #14, now on `main`.
 
 | # | Task | Done when |
 |---|---|---|
@@ -61,7 +61,7 @@ Target: every file in `server/` has a test file, and the badge output is pinned 
 
 ## Phase 2: Real printers at home
 
-Two PC43t printers, both on the router by cable, plus one over USB. Record results in `docs/hardware-test-log.md` (date, firmware, roll, result, notes).
+Two PC43t printers, both on the router by cable, then over a USB hub. The [printer hookup roadmap](printer-hookup.md) groups these tests into sessions, with the kit list and what to prepare first. Record results in the [hardware test log](hardware-test-log.md).
 
 ### Setup check (once per printer)
 
@@ -126,6 +126,7 @@ Pass: every badge prints once, nothing needs the internet, and setup takes under
 
 1. ~~Phase 0 in one pull request.~~ Done.
 2. Golden files for the badge label (1.1), before any label code changes. The QR golden file (1.2) is done.
-3. API tests with `fastify.inject()` (1.4).
-4. Hardware tests H1–H7 on the two home printers, then mark milestone 3 done in the roadmap.
-5. Start milestone 2 (one label model) with the golden files as the safety net.
+3. Fake printer behaviours (1.7), so each hardware surprise can become a test straight away.
+4. Printer sessions 1–3 on the two home printers (network), then session 4 (USB). See the [printer hookup roadmap](printer-hookup.md). Then mark milestone 3 done in the roadmap.
+5. API tests with `fastify.inject()` (1.4).
+6. Start milestone 2 (one label model) with the golden files as the safety net.
