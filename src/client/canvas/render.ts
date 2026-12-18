@@ -57,7 +57,7 @@ export function renderCanvas(ctx: CanvasRenderingContext2D, state: LabelState): 
   // Label background and border
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, cw, ch);
-  ctx.strokeStyle = '#cccccc';
+  ctx.strokeStyle = '#C8CBCF'; // --color-silver
   ctx.lineWidth = 1;
   ctx.strokeRect(0.5, 0.5, cw - 1, ch - 1);
 
@@ -84,9 +84,9 @@ export function renderCanvas(ctx: CanvasRenderingContext2D, state: LabelState): 
     // Selection / hover highlight
     if (isSelected) {
       const { w, h } = blockBounds(ctx, block);
-      ctx.fillStyle = 'rgba(176, 107, 255, 0.12)';
+      ctx.fillStyle = 'rgba(23, 121, 186, 0.12)'; // --color-primary
       ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
-      ctx.strokeStyle = '#b06bff';
+      ctx.strokeStyle = '#1779BA'; // --color-primary
       ctx.lineWidth = 1.5;
       ctx.strokeRect(x - 3, y - 3, w + 6, h + 6);
     }

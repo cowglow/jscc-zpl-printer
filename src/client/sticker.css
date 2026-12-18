@@ -1,223 +1,159 @@
-/* Sticker / on-demand image printer page */
-
-:root {
-    --ink:    #111111;
-    --paper:  #f7f6f3;   /* thermal-paper cream */
-    --mid:    #888888;
-    --border: #cccccc;
-    --radius: 10px;
-    --font:   'Courier New', 'Lucida Console', monospace;
-}
+/* Sticker / on-demand image printer page. Tokens come from theme.css. */
+@import "./theme.css";
 
 *, *::before, *::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html, body {
-    height: 100%;
 }
 
 body {
-    font-family: var(--font), serif;
-    background: var(--paper);
-    color: var(--ink);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-2) 3rem;
+    max-width: 30rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    min-height: 100%;
-    padding: 32px 16px 48px;
-    gap: 28px;
+    gap: var(--space-3);
 }
 
-/* ── Header ─────────────────────────────────────────────────────────────── */
-
-header {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-}
-
-header h1 {
-    font-size: 1.1em;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.back-link {
-    font-size: 0.8em;
-    color: var(--mid);
+body > a {
+    font-size: 0.875rem;
     text-decoration: none;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
 }
-.back-link:hover { color: var(--ink); }
 
-/* ── Drop zone ───────────────────────────────────────────────────────────── */
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+#dimensions label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+}
+
+#dimensions input {
+    width: 6rem;
+    padding: 0.5rem;
+    font: inherit;
+    border: 1px solid var(--color-silver);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.1);
+}
 
 #drop-zone {
-    width: 100%;
-    max-width: 420px;
-    min-height: 240px;
-    border: 3px dashed var(--border);
+    min-height: 15rem;
+    padding: 2.5rem var(--space-3);
+    border: 2px dashed var(--color-slate);
     border-radius: var(--radius);
+    background: var(--color-paper);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: var(--space-1);
+    text-align: center;
     cursor: pointer;
     transition: border-color 0.15s, background 0.15s;
-    padding: 40px 24px;
-    text-align: center;
+}
+
+#drop-zone p {
+    margin: 0;
+}
+
+#drop-zone small {
+    color: var(--color-muted);
 }
 
 #drop-zone:hover,
 #drop-zone.drag-over {
-    border-color: var(--ink);
-    background: #fff;
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
 }
 
-#drop-zone .drop-icon {
-    font-size: 3rem;
-    line-height: 1;
-    user-select: none;
-}
-
-#drop-zone .drop-label {
-    font-weight: 700;
-    font-size: 1em;
-    letter-spacing: 0.05em;
-}
-
-#drop-zone .drop-sub {
-    font-size: 0.78em;
-    color: var(--mid);
-    letter-spacing: 0.08em;
-}
-
-#drop-zone .browse-btn {
-    margin-top: 8px;
-    padding: 8px 20px;
-    border: 1px solid var(--ink);
-    border-radius: 4px;
-    background: transparent;
-    font-family: var(--font), serif;
-    font-size: 0.85em;
-    cursor: pointer;
-    letter-spacing: 0.06em;
-}
-#drop-zone .browse-btn:hover { background: var(--ink); color: var(--paper); }
-
-/* ── Preview ─────────────────────────────────────────────────────────────── */
-
-#preview-wrap {
-    width: 100%;
-    max-width: 420px;
+#preview-wrap:not([hidden]) {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 20px;
-}
-
-.canvas-frame {
-    box-shadow:
-        0 0 0 1px var(--border),
-        0 4px 20px rgba(0, 0, 0, 0.12);
-    border-radius: 3px;
-    overflow: hidden;
-    background: #fff;
-    display: inline-block;
+    gap: var(--space-2);
 }
 
 #label-canvas {
     display: block;
-    width: 260px;
+    width: min(100%, 16rem);
+    margin: 0 auto;
+    background: var(--color-paper);
+    border: 1px solid var(--color-silver);
 }
 
-/* ── Controls ─────────────────────────────────────────────────────────────── */
-
-.controls {
-    width: 100%;
+#preview-wrap > div {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0.25rem;
 }
 
-.control-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+#preview-wrap label {
+    font-size: 0.875rem;
 }
 
-.control-row span {
-    font-size: 0.78em;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--mid);
-    white-space: nowrap;
-    min-width: 64px;
+#preview-wrap output {
+    color: var(--color-muted);
 }
 
-.control-row input[type="range"] {
-    flex: 1;
-    accent-color: var(--ink);
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-primary);
+}
+
+/* Foundation .button */
+button {
+    padding: 0.85em 1em;
+    font: inherit;
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-paper);
     cursor: pointer;
+    transition: background-color 0.25s ease-out;
 }
 
-.control-row output {
-    font-size: 0.82em;
-    width: 2.6em;
-    text-align: right;
-    color: var(--mid);
+button:hover,
+button:focus-visible {
+    background: var(--color-primary-dark);
 }
 
-/* ── Print button ─────────────────────────────────────────────────────────── */
+/* Foundation .button.hollow for secondary actions */
+#browse-btn,
+#rotate-btn,
+#change-btn {
+    background: transparent;
+    color: var(--color-primary-dark);
+    border-color: var(--color-primary);
+}
+
+#browse-btn:hover,
+#rotate-btn:hover,
+#change-btn:hover {
+    background: var(--color-primary-tint);
+    color: var(--color-primary-dark);
+}
 
 #print-btn {
-    width: 100%;
-    padding: 16px;
-    font-family: var(--font), serif;
-    font-size: 1.2em;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    border-radius: 0;          /* sharp corners — industrial */
-    cursor: pointer;
-    transition: opacity 0.12s;
+    font-size: 1.25rem;
+    padding: 1rem;
 }
 
-#print-btn:hover:not(:disabled) { opacity: 0.8; }
-#print-btn:disabled { opacity: 0.25; cursor: default; }
-
-/* ── Meta row ─────────────────────────────────────────────────────────────── */
-
-.meta-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+#print-btn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
 }
 
 #status {
-    font-size: 0.78em;
-    color: var(--mid);
-    letter-spacing: 0.04em;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
 }
-
-#change-btn {
-    background: none;
-    border: none;
-    font-family: var(--font), serif;
-    font-size: 0.78em;
-    color: var(--mid);
-    cursor: pointer;
-    text-decoration: underline;
-    letter-spacing: 0.04em;
-}
-#change-btn:hover { color: var(--ink); }

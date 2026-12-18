@@ -28,5 +28,6 @@ Follows [Foundation for Sites](https://get.foundation/sites/docs/) defaults: the
 | Charcoal: dark blocks, printer boxes | `#404A58` | front cover |
 | Slate: rules | `#839098` | top deck |
 | Silver: borders, light fills | `#C8CBCF`, `#EDEEF0` | side panel |
-| Blue: accent | `#1779BA` | the blue keys, darkened so white text on it is readable; also Foundation's primary |
+| Blue: fills (buttons, badges, strokes) | `#1779BA` | the blue keys, darkened so white text on it is readable; also Foundation's primary |
+| Blue: text and links | `#105A8C` | same blue, darker, so it reads on gray and tint too |
 | Text | `#0A0A0A`, muted `#4D5561` | |

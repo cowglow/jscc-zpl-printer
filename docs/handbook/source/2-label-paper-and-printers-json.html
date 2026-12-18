@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <style>
 body{margin:0}
-a{color:#1779BA}a:hover{color:#105A8C}
+a{color:#105A8C}a:hover{color:#404A58}
 .sizes{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #C8CBCF;border-radius: 0}
 .sizes tbody tr:nth-child(even)>*{background:#F1F1F1}
 </style>
@@ -9,7 +9,7 @@ a{color:#1779BA}a:hover{color:#105A8C}
 
 <div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 48px; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #0A0A0A; display: flex; flex-direction: column; gap: 14px">
   <div style="display: flex; flex-direction: column; gap: 8px">
-    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1779BA; letter-spacing: 0.06em; text-transform: uppercase">
+    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #105A8C; letter-spacing: 0.06em; text-transform: uppercase">
       <span>JSCC label printer · Handbook</span><span style="color: #4D5561">2 of 3</span>
     </div>
     <h1 style="margin: 0; font: 400 30px/1.15 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif">The roll you load goes in printers.json</h1>
@@ -18,15 +18,15 @@ a{color:#1779BA}a:hover{color:#105A8C}
 
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
     <div style="background: #EDEEF0; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #1779BA">1 · Measure</span>
+      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #105A8C">1 · Measure</span>
       <span style="font-size: 13px; line-height: 1.4">One label, not the backing paper: width across the roll × height.</span>
     </div>
     <div style="background: #EDEEF0; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #1779BA">2 · Convert (300 dpi)</span>
+      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #105A8C">2 · Convert (300 dpi)</span>
       <span style="font-size: 13px; line-height: 1.4"><b>inches × 300</b> or <b>mm × 11.81</b>, rounded. 4 in → 1200 dots.</span>
     </div>
     <div style="background: #EDEEF0; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #1779BA">3 · Write it down</span>
+      <span style="font: 700 13px 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif; color: #105A8C">3 · Write it down</span>
       <span style="font-size: 13px; line-height: 1.4"><span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">widthDots</span> and <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">heightDots</span> in that printer's entry.</span>
     </div>
   </div>
@@ -96,9 +96,9 @@ a{color:#1779BA}a:hover{color:#105A8C}
       <div>] }</div>
     </div>
     <ol style="flex: 1 1 260px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.45">
-      <li><b style="color: #1779BA">① id and label.</b> The names you see in Admin. Keep the id the same once you've picked it.</li>
-      <li><b style="color: #1779BA">② type and host.</b> <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">tcp9100</span> plus the printer's fixed IP. For USB: <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">"type": "cups"</span> and a <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">queue</span> name.</li>
-      <li><b style="color: #1779BA">③ media.</b> The roll in this printer, from the table. Leave it out and the printer takes jobs of any size.</li>
+      <li><b style="color: #105A8C">① id and label.</b> The names you see in Admin. Keep the id the same once you've picked it.</li>
+      <li><b style="color: #105A8C">② type and host.</b> <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">tcp9100</span> plus the printer's fixed IP. For USB: <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">"type": "cups"</span> and a <span style="font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace; font-size: 12px">queue</span> name.</li>
+      <li><b style="color: #105A8C">③ media.</b> The roll in this printer, from the table. Leave it out and the printer takes jobs of any size.</li>
     </ol>
   </div>
 

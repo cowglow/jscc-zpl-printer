@@ -1,3 +1,4 @@
+import './sticker.css';
 import {imageToZpl, drawImageOnCanvas} from './lib/pngToZpl.ts';
 
 // ── DOM ──────────────────────────────────────────────────────────────────────
