@@ -34,3 +34,7 @@ _site
 # Real participant registrations (personal data); only the README is tracked
 sourceDir/*
 !sourceDir/README.md
+
+# Printer-day helpers (npm run fake-printers / test-participants)
+fake-printer-output
+test-participants

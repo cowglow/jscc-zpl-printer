@@ -68,6 +68,13 @@ describe('network printer adapter against misbehaving printers', () => {
         expect(await job).toBe(zpl);
     }, 20_000);
 
+    test('a connection check is not counted as a job', async () => {
+        const f = await fake();
+        expect(await printerAt('p1', f.port).check()).toMatchObject({ready: true});
+        await new Promise(r => setTimeout(r, 50));
+        expect(f.jobs).toEqual([]);
+    });
+
     test('printer that talks back: the job still arrives whole', async () => {
         const f = await fake('chatty');
         const zpl = '^XA^FDJörg Müßtermann^FS^XZ';

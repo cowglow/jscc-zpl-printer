@@ -68,7 +68,8 @@ export function startFakePrinter(options: FakePrinterOptions = {}): Promise<Fake
             }
         });
         socket.on('end', () => {
-            received(Buffer.concat(chunks).toString('utf8'));
+            // A connection with no data is a reachability check, not a job.
+            if (chunks.length) received(Buffer.concat(chunks).toString('utf8'));
             socket.end();
         });
     });
