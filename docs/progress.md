@@ -10,7 +10,6 @@ A running log of where the work stands. The newest entry is at the top. The plan
 
 1. **Printer IPs.** Reserve an IP for each PC43t on the router, then copy `printers.example.json` to `printers.json` and put those IPs in it. Without a file, `PRINTER_HOSTS=<ip1>,<ip2>` works too.
 2. **The badge logo.** The badge prints `LOGO.GRF` from the printer's own memory (`^XG LOGO.GRF`), and nothing in this repo puts it there. Is it already stored on both printers from the last event? If not, test badges print without the logo. That's fine for testing, but needs fixing before the event.
-3. **Merge the open PR** for this work (see the log below) when you've looked at it.
 
 ### The first session in short
 
@@ -21,6 +20,12 @@ A running log of where the work stands. The newest entry is at the top. The plan
 5. Open `http://localhost:3000/?admin`, then **⚙ Admin**. Check the Printers list, then run H1, H9 and H2 from the [printer hookup roadmap](printer-hookup.md#session-1-one-printer-on-the-network-about-1-hour).
 
 ## Log
+
+### 2026-12-19: merged to main
+
+- PRs #19 (printer readiness) and #20 (light and dark theme) are merged. No PRs are open, and `main` is the only branch.
+- **Checked on main:** CI passes on Linux, macOS and Windows; locally on Node 26.15.1 the type check, 50 tests (1 skipped, the Windows-only one) and both builds pass. The homepage deployed and serves the theme button.
+- Next: printer session 1, once the two questions above are answered.
 
 ### 2026-12-18 (night): light and dark theme
 
