@@ -12,10 +12,10 @@ Status as of 2026-12-18, branch `editor-and-architecture-change`.
 | Badge, sticker, editor pages | Work in the browser. No automated tests. |
 | ZPL generation | Badge, QR and image-to-ZPL code. No tests that check the output. |
 | API routes | 10 API routes (plus 3 page routes) in `server.ts`, handlers in `server/api/`. No tests. |
-| Tests | 12 tests, server only (`printQueue`, `printers`, `load-participants`). |
-| Type checking | `tsc` checks `src/` only. The server is not type-checked; it has one known error (`server/utils/generate-qr-zpl.ts:31`). |
-| CI | Only the Pages deploy. Nothing runs tests, the type check or the build on a pull request. |
-| Docs | README, handbook, design guide and roadmap are current. `ARCHITECTURE.md`, `TODO.md` and `CHANGELOG.md` are out of date. |
+| Tests | 26 tests, server only (`printQueue`, `printers`, `load-participants`, QR golden file, pages and static files). |
+| Type checking | `npm run typecheck` checks the client and the server. |
+| CI | Every pull request: type check, tests and build on Linux; tests on macOS and Windows; the server starts with production packages only. |
+| Docs | README, handbook, design guide and roadmap are current. `ARCHITECTURE.md` and `CHANGELOG.md` are out of date. |
 
 ## Principles
 
@@ -25,9 +25,9 @@ Status as of 2026-12-18, branch `editor-and-architecture-change`.
 - **Same checks on Mac and Windows.** CI runs the server tests on both.
 - **Offline is tested, not assumed.** The rehearsal (below) runs with no internet uplink.
 
-## Phase 0: Foundations (do first, small)
+## Phase 0: Foundations ✅
 
-These unblock everything else.
+These unblock everything else. Done on branch `phase-0-foundations`.
 
 | # | Task | Done when |
 |---|---|---|
@@ -39,6 +39,8 @@ These unblock everything else.
 | 0.6 | Replace the participant files in `sourceDir/` with made-up test participants. They are real attendees' registrations. | No real names or details in the repo; `load-participants` tests still pass. |
 | 0.7 | Cross-platform scripts: `cross-env` and `concurrently` for `dev:server` and `dev:all`. | `npm run dev:all` works on Windows. |
 | 0.8 | Retire `TODO.md` (its printer-interface work is done; the rest is in this plan). | File removed. |
+| 0.9 | Bulk print reads participants from a folder set on the server (`PARTICIPANTS_DIR`, default `sourceDir`), not from a path in the request. | The route ignores any path sent by the browser. |
+| 0.10 | Security upgrades: `@fastify/static` 11 (path traversal fixes; dotfiles no longer served), `fastify` 5.12, `vite` 8.4, `vitest` 4.1.12, `ws` 8.23. CI fails on high or critical `npm audit` findings. | `npm audit` finds 0 vulnerabilities; static-file tests (`server/app.test.ts`) refuse escapes from `dist/` and dotfiles. |
 
 ## Phase 1: Tests for what exists
 
@@ -47,7 +49,7 @@ Cover today's behaviour before we change it in milestone 2.
 | # | Test | How |
 |---|---|---|
 | 1.1 | Badge ZPL golden files | Default badge, long name, missing company, many tags, non-ASCII names (ä, ß, é, emoji). Compare to `test/golden/*.zpl`. |
-| 1.2 | QR label ZPL golden file | Fixed URL, fixed label size. |
+| 1.2 | QR label ZPL golden file ✅ | Fixed URL, fixed label size (`test/golden/qr-label-1200x900.zpl`). |
 | 1.3 | Image to ZPL (`pngToZpl`) | Small fixture images: all black, all white, a checkerboard; check `^GFA` size and bytes. Rotation and scale. |
 | 1.4 | API routes | `fastify.inject()` with the queue using fake printers: `/print`, `/print-qr`, `/printers`, `/status`, `/jobs/:id`, `/test-printer`, `/server-info`, jam and recover. Check status codes and bodies, including bad input (empty name, huge body, wrong types). |
 | 1.5 | Config loading | `loadPrinters` with a file, with `PRINTER_HOSTS`, with neither (CUPS detect mocked), and with broken JSON. |
@@ -122,8 +124,8 @@ Pass: every badge prints once, nothing needs the internet, and setup takes under
 
 ## Next steps
 
-1. Phase 0 in one pull request (scripts, server type check, the QR fix, dependencies, CI, test fixtures).
-2. Golden files for the badge and QR labels (1.1, 1.2), before any label code changes.
+1. ~~Phase 0 in one pull request.~~ Done.
+2. Golden files for the badge label (1.1), before any label code changes. The QR golden file (1.2) is done.
 3. API tests with `fastify.inject()` (1.4).
 4. Hardware tests H1–H7 on the two home printers, then mark milestone 3 done in the roadmap.
 5. Start milestone 2 (one label model) with the golden files as the safety net.

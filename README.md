@@ -81,7 +81,14 @@ After installing, restart your Mac (or restart CUPS: `sudo launchctl stop org.cu
 
 ### 0. Prerequisites
 
-- **Node.js 22.6+** — required for native TypeScript support (`node server.ts` runs without a build step)
+- **Node.js 26 LTS** (26.15 or newer). The version is pinned in `.nvmrc`; CI uses the same file. `node server.ts` runs TypeScript directly, with no build step.
+
+  Easiest with [fnm](https://github.com/Schniz/fnm), which reads `.nvmrc` and works on macOS and Windows:
+  ```
+  brew install fnm            # macOS   (Windows: winget install Schniz.fnm)
+  fnm install                 # in the repo folder: installs the version from .nvmrc
+  ```
+  Add `eval "$(fnm env --use-on-cd --shell zsh)"` to `~/.zshrc` so it switches automatically. On Windows, see fnm's README for the PowerShell line.
 
 ### 1. Clone and install
 
@@ -172,15 +179,17 @@ Open `http://<mac-mini-ip>:3000` from any device on the same network to verify.
 
 ## Participant data
 
-Each participant has a `.json` file in the `sourceDir/` directory. See `sourceDir/philip_saa.json` for an example. The relevant fields for printing are:
+Before the event, copy each participant's registration `.json` file into `sourceDir/` (or the folder named by `PARTICIPANTS_DIR`). The files are git-ignored because they hold real people's details: never commit them. Files starting with `_` are skipped. The fields used for printing are:
 
 ```json
 {
-  "realName": { "givenName": "Philip", "familyName": "Saa" },
-  "company": "Saab Deutschland GmbH",
-  "tags": ["TypeScript", "React", "Svelte"]
+  "realName": { "givenName": "Ada", "familyName": "Example", "hideFamilyNameOnWebsite": false },
+  "company": "Example Analytics GmbH",
+  "tags": ["TypeScript", "Node.js", "Testing"]
 }
 ```
+
+Made-up examples for tests are in `server/utils/fixtures/participants/`.
 
 ---
 
@@ -214,12 +223,22 @@ npm run build
 
 ## Development
 
-Run the backend and frontend separately:
+Run the backend and frontend together (works on macOS and Windows):
 
 ```
-npm run dev:server   # backend on http://localhost:3001
-npm run dev          # Vite frontend on http://localhost:3000
+npm run dev:all      # backend on http://localhost:3001, Vite frontend on http://localhost:3000
 ```
+
+Or separately with `npm run dev:server` and `npm run dev`.
+
+Checks (CI runs the same on every pull request, on Linux, macOS and Windows):
+
+```
+npm run typecheck    # client and server
+npm test             # Vitest
+```
+
+Golden files in `test/golden/` hold the exact ZPL a label should produce. If you change a label on purpose, run `UPDATE_GOLDEN=1 npm test` and review the diff. How we build and test is in the [engineering and test plan](docs/engineering-plan.md).
 
 A banner is shown in the UI when running in dev mode — print actions are simulated and no actual print job is sent.
 

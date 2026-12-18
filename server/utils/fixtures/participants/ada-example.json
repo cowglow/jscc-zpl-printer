@@ -1,0 +1,11 @@
+// Made-up test participant. Same shape as a JSCC registration file.
+{
+	"realName": {
+		"givenName": "Ada",
+		"familyName": "Example",
+		"placeFamilyNameFirst": false,
+		"hideFamilyNameOnWebsite": false
+	},
+	"company": "Example Analytics GmbH",
+	"tags": ["TypeScript", "Node.js", "Testing"]
+}

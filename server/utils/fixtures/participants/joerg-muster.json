@@ -1,0 +1,11 @@
+// Made-up test participant: non-ASCII name, family name hidden.
+{
+	"realName": {
+		"givenName": "Jörg",
+		"familyName": "Müßtermann",
+		"placeFamilyNameFirst": false,
+		"hideFamilyNameOnWebsite": true
+	},
+	"company": "Beispiel & Söhne KG",
+	"tags": ["CSS", "Svelte", "A11y", "WebRTC"]
+}
